@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Synthesize default and three-stage FIFO variants, with optional Liberty mapping and STA."""
+import argparse
+import collections
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+TOP = "dual_async_fifo"
+
+
+def execute(command, log, env=None):
+    command = [str(arg) for arg in command]
+    command_line = shlex.join(command)
+    print(command_line, flush=True)
+    with log.open("w", encoding="utf-8") as stream:
+        stream.write(f"$ {command_line}\n")
+        stream.flush()
+        result = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT,
+                                timeout=240, env=env)
+    output = log.read_text(encoding="utf-8")
+    if result.returncode or any(line.lstrip().startswith("Error:") for line in output.splitlines()):
+        raise SystemExit(f"Tool failed. See {log}")
+    return output
+
+
+def quoted(path):
+    return json.dumps(str(path), ensure_ascii=False)
+
+
+def module(path):
+    return json.loads(path.read_text(encoding="utf-8"))["modules"][TOP]
+
+
+def signed_int(raw):
+    return int(raw, 2)
+
+
+def generic_resources(design):
+    counts = collections.Counter(cell["type"] for cell in design["cells"].values())
+    mem = [{"name": name, "width": signed_int(cell["parameters"]["WIDTH"]),
+            "depth": signed_int(cell["parameters"]["SIZE"])}
+           for name, cell in design["cells"].items() if cell["type"] == "$mem_v2"]
+    if sorted((m["width"], m["depth"]) for m in mem) != [(32, 256), (32, 256)]:
+        raise SystemExit("Synthesis did not infer two independent 32 x 256 RAMs")
+    ff = sum(signed_int(cell["parameters"]["WIDTH"]) for cell in design["cells"].values()
+             if "dff" in cell["type"])
+    return {"memory_instances": mem, "memory_bits": sum(m["width"]*m["depth"] for m in mem),
+            "control_ff_bits": ff, "rtl_cell_types": dict(sorted(counts.items())),
+            "combinational_word_cells": sum(n for t, n in counts.items()
+                                            if "dff" not in t and t != "$mem_v2")}
+
+
+def cdc_constraints(design, path, stages):
+    output_drivers = {}
+    for name, cell in design["cells"].items():
+        for port, bits in cell["connections"].items():
+            if cell["port_directions"][port] == "output":
+                output_drivers.update((bit, name) for bit in bits if isinstance(bit, int))
+
+    def flop_cells(signal, width):
+        bits = design["netnames"][signal]["bits"]
+        cells = sorted({output_drivers[bit] for bit in bits})
+        if len(cells) != width:
+            raise SystemExit(f"Unexpected mapped width for {signal}: {cells}")
+        return "{" + " ".join(cells) + "}"
+
+    commands = ["# Bound data transport latency using the named mapped endpoints.", """
+proc fifo_cells {names} {
+    set cells [get_cells $names]
+    if {[llength $cells] != [llength $names]} {error "Missing mapped CDC cells: $names"}
+    return $cells
+}"""]
+    for ch, wp, rp in ((0, 10, 6), (1, 14, 4)):
+        prefix = f"channel[{ch}].fifo."
+        for side, src, budget in (("write", "r", min(wp, rp)-0.2),
+                                  ("read", "w", min(wp, rp)-0.2)):
+            index = f"{ch},{side}"
+            sync = f"{prefix}into_{side}.sync"
+            commands.extend([
+                f"set gray_tx({index}) {flop_cells(prefix + src + 'gray', 9)}",
+                f"set gray_rx({index}) {flop_cells(sync + '[0].gray_stage', 9)}",
+                f"set gray_second({index}) {flop_cells(sync + '[1].gray_stage', 9)}",
+                f"set_max_delay -ignore_clock_latency -from [fifo_cells $gray_tx({index})] "
+                f"-to [fifo_cells $gray_rx({index})] {budget}",
+            ])
+        data_first_visible = 2 * rp - 0.4  # conservative across both stage counts
+        commands.extend([
+            f"set last_read({ch}) {flop_cells(prefix + 'last_read', 32)}",
+            f"set_max_delay -ignore_clock_latency -from [get_clocks w{ch}] "
+            f"-to [fifo_cells $last_read({ch})] {data_first_visible}",
+            f"set_max_delay -ignore_clock_latency -from [get_clocks w{ch}] "
+            f"-to [fifo_ports r_data {32*ch} {32*ch+31}] {data_first_visible}",
+            f'puts "CDC endpoints ch={ch} Gray launch/capture=9x2 sync_stages={stages} saved_read_bits=32"',
+        ])
+    path.write_text("\n".join(commands) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path("build/ppa"))
+    parser.add_argument("--work", type=Path, default=Path("build/netlists"))
+    parser.add_argument("--lib", type=Path)
+    parser.add_argument("--sta")
+    parser.add_argument("--port-load", type=float, default=5.0,
+                        help="output capacitance in Liberty units (default: 5 fF for Nangate)")
+    args = parser.parse_args()
+    if args.sta and not args.lib:
+        parser.error("--sta requires --lib")
+    args.out.mkdir(parents=True, exist_ok=True)
+    args.work.mkdir(parents=True, exist_ok=True)
+    (args.out / "summary.json").unlink(missing_ok=True)
+    rtl = sorted(Path("rtl").glob("*.v"))
+    tool = subprocess.check_output(["yosys", "-V"], text=True).strip()
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    results = {"git_commit": commit, "yosys": tool,
+               "rtl_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in rtl},
+               "sta_status": "NOT RUN", "configurations": {}}
+    if args.lib:
+        results["liberty"] = {"file": args.lib.name, "sha256": hashlib.sha256(args.lib.read_bytes()).hexdigest()}
+    if args.sta:
+        results["opensta"] = subprocess.check_output([args.sta, "-version"], text=True).strip()
+        results["output_load_lib_units"] = args.port_load
+
+    for stages in (2, 3):
+        name = f"s{stages}"
+        design_json = args.work / f"{name}_generic.json"
+        gate_json = args.work / f"{name}_mapped.json"
+        netlist = args.work / f"{name}_mapped.v"
+        cdc = args.out / f"{name}_cdc.tcl"
+        read = f"read_verilog {' '.join(map(str, rtl))}\nchparam -set SYNC_STAGES {stages} {TOP}"
+        generic_script = args.out / f"{name}_generic.ys"
+        generic_script.write_text(
+            f"{read}\nhierarchy -check -top {TOP}\nproc\nopt\nmemory_collect\ncheck -assert\nstat\n"
+            f"flatten\nwrite_json {quoted(design_json)}\n", encoding="utf-8")
+        execute(["yosys", "-Q", "-s", generic_script], args.out / f"{name}_generic.log")
+        data = generic_resources(module(design_json))
+        if args.lib:
+            lib = quoted(args.lib)
+            mapping = args.out / f"{name}_mapped.ys"
+            mapping.write_text(
+                f"read_liberty -lib {lib}\n{read}\nsynth -top {TOP} -flatten\n"
+                f"dfflibmap -liberty {lib}\nabc -liberty {lib}\nclean\ncheck -assert\nstat -liberty {lib}\n"
+                f"rename -enumerate -pattern mapped_%\n"
+                f"write_verilog -noattr -noexpr -simple-lhs {quoted(netlist)}\nwrite_json {quoted(gate_json)}\n",
+                encoding="utf-8")
+            report = execute(["yosys", "-Q", "-s", mapping], args.out / f"{name}_mapped.log")
+            mapped = module(gate_json)
+            data["mapped_cell_count"] = len(mapped["cells"])
+            area = re.search(r"Chip area for module .*?:\s*([0-9.]+)", report)
+            if area:
+                data["mapped_liberty_area"] = float(area.group(1))
+            if args.sta:
+                cdc_constraints(mapped, cdc, stages)
+                env = {**os.environ, "FIFO_LIB": str(args.lib), "FIFO_NETLIST": str(netlist),
+                       "FIFO_CDC": str(cdc), "FIFO_PORT_LOAD": str(args.port_load)}
+                report = execute([args.sta, "-exit", "-no_init", "scripts/timing.tcl"],
+                                 args.out / f"{name}_sta.log", env=env)
+                if "STA_DONE" not in report:
+                    raise SystemExit("OpenSTA did not finish reports")
+        results["configurations"][name] = data
+    if args.sta:
+        results["sta_status"] = "COMPLETE (inspect reported slack)"
+    (args.out / "summary.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    print(f"Reports: {args.out}/summary.json")
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    main()

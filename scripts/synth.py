@@ -56,6 +56,36 @@ def generic_resources(design):
                                             if "dff" not in t and t != "$mem_v2")}
 
 
+def buffer_nangate_resets(source, target):
+    """Branch each local reset onto non-inverting buffers after technology mapping."""
+    netlist = json.loads(source.read_text(encoding="utf-8"))
+    modules = netlist["modules"]
+    if "BUF_X2" not in modules:
+        raise SystemExit("Nangate reset buffer BUF_X2 is missing from the loaded Liberty")
+    design = modules[TOP]
+    nets, cells = design["netnames"], design["cells"]
+    next_bit = 1 + max(bit for net in nets.values() for bit in net["bits"] if isinstance(bit, int))
+    buffer_count = 0
+    for side in ("w", "r"):
+        for ch, root in enumerate(design["ports"][f"{side}_active"]["bits"]):
+            sinks = [(cell, pin) for cell in cells.values() for pin in ("RN", "SN")
+                     if cell["connections"].get(pin) == [root]]
+            if len(sinks) <= 16:
+                raise SystemExit(f"Unexpected reset load count for {side}{ch}: {len(sinks)}")
+            for start in range(0, len(sinks), 16):
+                name = f"reset_tree_{side}{ch}_{start//16}"
+                nets[name + "_leaf"] = {"hide_name": 0, "bits": [next_bit], "attributes": {}}
+                cells[name] = {"hide_name": 0, "type": "BUF_X2", "parameters": {},
+                               "attributes": {}, "port_directions": {"A": "input", "Z": "output"},
+                               "connections": {"A": [root], "Z": [next_bit]}}
+                for cell, pin in sinks[start:start+16]:
+                    cell["connections"][pin] = [next_bit]
+                next_bit += 1
+                buffer_count += 1
+    target.write_text(json.dumps(netlist), encoding="utf-8")
+    return buffer_count
+
+
 def cdc_constraints(design, path, stages):
     output_drivers = {}
     for name, cell in design["cells"].items():
@@ -108,14 +138,16 @@ def main():
     parser.add_argument("--lib", type=Path)
     parser.add_argument("--abc-constraints", type=Path,
                         help="ABC driving-cell and load file for buffered mapping")
+    parser.add_argument("--nangate-reset-buffers", action="store_true",
+                        help="branch local reset nets onto Nangate BUF_X2 cells, max 16 reset pins per branch")
     parser.add_argument("--sta")
     parser.add_argument("--port-load", type=float, default=5.0,
                         help="output capacitance in Liberty units (default: 5 fF for Nangate)")
     args = parser.parse_args()
     if args.sta and not args.lib:
         parser.error("--sta requires --lib")
-    if args.abc_constraints and not args.lib:
-        parser.error("--abc-constraints requires --lib")
+    if (args.abc_constraints or args.nangate_reset_buffers) and not args.lib:
+        parser.error("mapping constraints and reset buffering require --lib")
     args.out.mkdir(parents=True, exist_ok=True)
     args.work.mkdir(parents=True, exist_ok=True)
     (args.out / "summary.json").unlink(missing_ok=True)
@@ -149,14 +181,24 @@ def main():
         if args.lib:
             lib = quoted(args.lib)
             abc_options = f" -constr {quoted(args.abc_constraints)}" if args.abc_constraints else ""
+            first_json = args.work / f"{name}_before_reset_buffers.json" if args.nangate_reset_buffers else gate_json
+            write_gate = "" if args.nangate_reset_buffers else f"write_verilog -noattr -noexpr -simple-lhs {quoted(netlist)}\n"
             mapping = args.out / f"{name}_mapped.ys"
             mapping.write_text(
                 f"read_liberty -lib {lib}\n{read}\nsynth -top {TOP} -flatten\n"
                 f"dfflibmap -liberty {lib}\nabc -liberty {lib}{abc_options}\nclean\ncheck -assert\nstat -liberty {lib}\n"
                 f"rename -enumerate -pattern mapped_%\n"
-                f"write_verilog -noattr -noexpr -simple-lhs {quoted(netlist)}\nwrite_json {quoted(gate_json)}\n",
+                f"{write_gate}write_json {quoted(first_json)}\n",
                 encoding="utf-8")
             report = execute(["yosys", "-Q", "-s", mapping], args.out / f"{name}_mapped.log")
+            if args.nangate_reset_buffers:
+                data["reset_tree_buffers"] = buffer_nangate_resets(first_json, gate_json)
+                finish = args.out / f"{name}_reset_buffers.ys"
+                finish.write_text(
+                    f"read_json {quoted(gate_json)}\nhierarchy -check -top {TOP}\ncheck -assert\n"
+                    f"stat -liberty {lib}\nwrite_verilog -noattr -noexpr -simple-lhs {quoted(netlist)}\n",
+                    encoding="utf-8")
+                report = execute(["yosys", "-Q", "-s", finish], args.out / f"{name}_reset_buffers.log")
             mapped = module(gate_json)
             data["mapped_cell_count"] = len(mapped["cells"])
             area = re.search(r"Chip area for module .*?:\s*([0-9.]+)", report)

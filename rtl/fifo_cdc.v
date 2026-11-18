@@ -4,6 +4,7 @@ module fifo_reset_release (
     output wire active
 );
     (* ASYNC_REG = "TRUE", keep = "true" *) reg [1:0] release_pipe;
+    reg release_on_fall;
 
     always @(posedge clk or negedge arst_n)
         if (!arst_n)
@@ -11,7 +12,15 @@ module fifo_reset_release (
         else
             release_pipe <= {release_pipe[0], 1'b1};
 
-    assign active = release_pipe[1];
+    // Release on the opposite edge to give the local reset distribution
+    // explicit recovery and removal margins relative to rising-edge logic.
+    always @(negedge clk or negedge arst_n)
+        if (!arst_n)
+            release_on_fall <= 1'b0;
+        else
+            release_on_fall <= release_pipe[1];
+
+    assign active = release_on_fall;
 endmodule
 
 module fifo_gray_sync #(

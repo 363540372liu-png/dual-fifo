@@ -106,12 +106,16 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("build/ppa"))
     parser.add_argument("--work", type=Path, default=Path("build/netlists"))
     parser.add_argument("--lib", type=Path)
+    parser.add_argument("--abc-constraints", type=Path,
+                        help="ABC driving-cell and load file for buffered mapping")
     parser.add_argument("--sta")
     parser.add_argument("--port-load", type=float, default=5.0,
                         help="output capacitance in Liberty units (default: 5 fF for Nangate)")
     args = parser.parse_args()
     if args.sta and not args.lib:
         parser.error("--sta requires --lib")
+    if args.abc_constraints and not args.lib:
+        parser.error("--abc-constraints requires --lib")
     args.out.mkdir(parents=True, exist_ok=True)
     args.work.mkdir(parents=True, exist_ok=True)
     (args.out / "summary.json").unlink(missing_ok=True)
@@ -123,6 +127,8 @@ def main():
                "sta_status": "NOT RUN", "configurations": {}}
     if args.lib:
         results["liberty"] = {"file": args.lib.name, "sha256": hashlib.sha256(args.lib.read_bytes()).hexdigest()}
+    if args.abc_constraints:
+        results["abc_constraints"] = str(args.abc_constraints)
     if args.sta:
         results["opensta"] = subprocess.check_output([args.sta, "-version"], text=True).strip()
         results["output_load_lib_units"] = args.port_load
@@ -142,10 +148,11 @@ def main():
         data = generic_resources(module(design_json))
         if args.lib:
             lib = quoted(args.lib)
+            abc_options = f" -constr {quoted(args.abc_constraints)}" if args.abc_constraints else ""
             mapping = args.out / f"{name}_mapped.ys"
             mapping.write_text(
                 f"read_liberty -lib {lib}\n{read}\nsynth -top {TOP} -flatten\n"
-                f"dfflibmap -liberty {lib}\nabc -liberty {lib}\nclean\ncheck -assert\nstat -liberty {lib}\n"
+                f"dfflibmap -liberty {lib}\nabc -liberty {lib}{abc_options}\nclean\ncheck -assert\nstat -liberty {lib}\n"
                 f"rename -enumerate -pattern mapped_%\n"
                 f"write_verilog -noattr -noexpr -simple-lhs {quoted(netlist)}\nwrite_json {quoted(gate_json)}\n",
                 encoding="utf-8")

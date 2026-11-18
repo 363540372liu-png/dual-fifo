@@ -122,6 +122,7 @@ proc fifo_cells {names} {
         data_first_visible = 2 * rp - 0.4  # conservative across both stage counts
         commands.extend([
             f"set last_read({ch}) {flop_cells(prefix + 'last_read', 32)}",
+            f"set read_address({ch}) {flop_cells(prefix + 'rbin', 9)}",
             f"set_max_delay -ignore_clock_latency -from [get_clocks w{ch}] "
             f"-to [fifo_cells $last_read({ch})] {data_first_visible}",
             f"set_max_delay -ignore_clock_latency -from [get_clocks w{ch}] "

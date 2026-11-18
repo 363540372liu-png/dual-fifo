@@ -15,6 +15,8 @@ if {[catch {
         set data_ports [fifo_ports r_data [expr {$ch*32}] [expr {$ch*32+31}]]
         puts "=== READ PORT $ch FROM READ DOMAIN ==="
         report_checks -from [get_clocks r$ch] -to $data_ports -path_delay min_max -digits 4
+        puts "=== READ POINTER $ch TO READ PORT ==="
+        report_checks -from [fifo_cells $read_address($ch)] -to $data_ports -path_delay max -digits 4
         puts "=== BUNDLED RAM $ch WRITE CLOCK TO READ PORT ==="
         report_checks -from [get_clocks w$ch] -to $data_ports -path_delay max -digits 4
         puts "=== BUNDLED RAM $ch WRITE CLOCK TO LAST-READ DFF ==="
@@ -28,8 +30,10 @@ if {[catch {
                 -path_delay max -group_count 9 -digits 4
         }
     }
-    puts "=== TOP SETUP AND HOLD ==="
-    report_checks -path_delay min_max -group_count 3 -sort_by_slack -digits 4
+    puts "=== TOP SETUP ==="
+    report_checks -path_delay max -group_count 3 -sort_by_slack -digits 4
+    puts "=== TOP HOLD ==="
+    report_checks -path_delay min -group_count 3 -sort_by_slack -digits 4
     puts "=== POWER MODEL input transition density 0.10 / duty 0.50 ==="
     set_power_activity -input -activity 0.10 -duty 0.50
     report_power -digits 6

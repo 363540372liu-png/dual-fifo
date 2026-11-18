@@ -24,6 +24,7 @@ module fifo_check #(
     integer accepted_w, accepted_r, denied_w, denied_r, bp_beats, bp_starts;
     integer w_requests, r_requests;
     integer w_checks = 0, r_checks = 0, reset_checks = 0;
+    integer w_release_checks = 0, r_release_checks = 0;
     reg [31:0] last_word;
     reg was_blocked;
     integer observed_reads [0:STAGES-1];
@@ -272,6 +273,26 @@ module fifo_check #(
         reset_checks = reset_checks + 1;
     end
 
+    always @(posedge arst_n) if (reset_checks != 0) begin
+        repeat (2) begin
+            @(posedge wclk); #1;
+            if (w_active !== 1'b0) $fatal(1, "FAIL early write release ch=%0d", CH);
+        end
+        @(negedge wclk); #1;
+        if (w_active !== 1'b1) $fatal(1, "FAIL missing write release ch=%0d", CH);
+        w_release_checks++;
+    end
+
+    always @(posedge arst_n) if (reset_checks != 0) begin
+        repeat (2) begin
+            @(posedge rclk); #1;
+            if (r_active !== 1'b0) $fatal(1, "FAIL early read release ch=%0d", CH);
+        end
+        @(negedge rclk); #1;
+        if (r_active !== 1'b1) $fatal(1, "FAIL missing read release ch=%0d", CH);
+        r_release_checks++;
+    end
+
     task automatic settle;
         #(group_ps * (STAGES+4));
     endtask
@@ -476,12 +497,14 @@ module fifo_check #(
         if (level_bins != 5'h1f || up_bins != 4'hf || down_bins != 4'hf ||
             flag_bins != 4'hf || threshold_bins != 4'hf || op_bins != 6'h3f ||
             w_modes != 4'hf || r_modes != 4'hf || cross_wrap != 2'b11 ||
-            bp_length_bins != 3'b111 || reset_checks != 2)
+            bp_length_bins != 3'b111 || reset_checks != 2 ||
+            w_release_checks != 2 || r_release_checks != 2)
             $fatal(1, "FAIL coverage ch=%0d level=%h up=%h down=%h flags=%h thr=%h op=%h wmode=%h rmode=%h wrap=%h bp=%h rst=%0d",
                    CH, level_bins, up_bins, down_bins, flag_bins, threshold_bins, op_bins,
                    w_modes, r_modes, cross_wrap, bp_length_bins, reset_checks);
-        $display("COVER ch=%0d level=%b up=%b down=%b flags=%b thresholds=%b operations=%b write_modes=%b read_modes=%b wrap=%b bp_lengths=%b reset_checks=%0d write_checks=%0d read_checks=%0d",
+        $display("COVER ch=%0d level=%b up=%b down=%b flags=%b thresholds=%b operations=%b write_modes=%b read_modes=%b wrap=%b bp_lengths=%b reset_checks=%0d w_release_checks=%0d r_release_checks=%0d write_checks=%0d read_checks=%0d",
                  CH, level_bins, up_bins, down_bins, flag_bins, threshold_bins, op_bins,
-                 w_modes, r_modes, cross_wrap, bp_length_bins, reset_checks, w_checks, r_checks);
+                 w_modes, r_modes, cross_wrap, bp_length_bins, reset_checks,
+                 w_release_checks, r_release_checks, w_checks, r_checks);
     endtask
 endmodule

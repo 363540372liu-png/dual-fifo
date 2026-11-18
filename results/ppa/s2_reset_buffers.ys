@@ -1,0 +1,5 @@
+read_json "build/netlists/s2_mapped.json"
+hierarchy -check -top dual_async_fifo
+check -assert
+stat -liberty "build/deps/NangateOpenCellLibrary_typical.lib"
+write_verilog -noattr -noexpr -simple-lhs "build/netlists/s2_mapped.v"

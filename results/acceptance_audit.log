@@ -1,0 +1,8 @@
+Fresh checkout commit: 926c563657cfaf5ddc43c596b8e930b43d3f3f08
+Source hashes match recorded simulation and synthesis inputs
+Eight positive configurations and two expected-fail negative controls
+STA s2: setup WNS +0.9581 ns, hold WNS +0.0610 ns
+  All four untimed D pins are hardwired to 1: mapped_109734, mapped_109769, mapped_110903, mapped_110906
+STA s3: setup WNS +0.9205 ns, hold WNS +0.0610 ns
+  All four untimed D pins are hardwired to 1: mapped_110163, mapped_110166, mapped_111414, mapped_111417
+Compressed VCD integrity PASS

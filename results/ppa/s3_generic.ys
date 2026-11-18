@@ -1,0 +1,10 @@
+read_verilog rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_cdc.v rtl/fifo_ram.v
+chparam -set SYNC_STAGES 3 dual_async_fifo
+hierarchy -check -top dual_async_fifo
+proc
+opt
+memory_collect
+check -assert
+stat
+flatten
+write_json "build/netlists/s3_generic.json"

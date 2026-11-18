@@ -1,0 +1,11 @@
+read_liberty -lib "build/deps/NangateOpenCellLibrary_typical.lib"
+read_verilog rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_cdc.v rtl/fifo_ram.v
+chparam -set SYNC_STAGES 2 dual_async_fifo
+synth -top dual_async_fifo -flatten
+dfflibmap -liberty "build/deps/NangateOpenCellLibrary_typical.lib"
+abc -liberty "build/deps/NangateOpenCellLibrary_typical.lib" -constr "constraints/nangate.abc"
+clean
+check -assert
+stat -liberty "build/deps/NangateOpenCellLibrary_typical.lib"
+rename -enumerate -pattern mapped_%
+write_json "build/netlists/s2_before_reset_buffers.json"

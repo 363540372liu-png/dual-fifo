@@ -1,0 +1,15 @@
+{
+  "git_commit": "926c563657cfaf5ddc43c596b8e930b43d3f3f08",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "sources_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "9f5b2f70fb7044994f654667fdc7241fdf4745c3285189eb7d938f73c0b64c81",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5",
+    "tb/fifo_check.sv": "d19c223b9227c95bf6251eb7646f475aa27c7826201ce8a89e31825d7687e73d",
+    "tb/tb_dual_fifo.sv": "38c629dd7bc0eeb3bb8f6664c504ac3c6d98bdfb46b908aa1943d6aa440f0659",
+    "scripts/regress.py": "a2dab6fc7fa4c3d2ddb4385a4d4bd2aec211ff37fed33293262d32ea5511e308"
+  },
+  "cases": {}
+}

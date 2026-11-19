@@ -2,7 +2,9 @@
 module dual_async_fifo #(
     parameter SYNC_STAGES = 2,
     parameter [8:0] AF_THRESHOLD = 9'd224,
-    parameter [8:0] AE_THRESHOLD = 9'd32
+    parameter [8:0] AE_THRESHOLD = 9'd32,
+    parameter integer STALL_WIDTH = 16,
+    parameter integer STALL_TIMEOUT_THRESHOLD = 16
 ) (
     input wire arst_n,
     input wire [1:0] wclk,
@@ -21,8 +23,10 @@ module dual_async_fifo #(
     output wire [1:0] r_backpressure,
     output wire [63:0] r_data,
     output wire [149:0] write_status,
-    output wire [279:0] read_status
+    output wire [279:0] read_status,
+    output wire [2*(2*STALL_WIDTH+42)-1:0] diag_status
 );
+    localparam DIAG_BITS = 2*STALL_WIDTH+42;
     genvar ch;
     generate
         for (ch = 0; ch < 2; ch = ch + 1) begin : channel
@@ -45,6 +49,12 @@ module dual_async_fifo #(
                 .r_level(r_level), .writes(writes), .reads(reads),
                 .overflows(overflows), .underflows(underflows),
                 .bp_events(bp_events), .bp_cycles(bp_cycles)
+            );
+
+            fifo_bp_diag #(.WIDTH(STALL_WIDTH),
+                           .STALL_TIMEOUT_THRESHOLD(STALL_TIMEOUT_THRESHOLD)) diagnostic (
+                .clk(rclk[ch]), .active(r_active[ch]), .blocked(r_backpressure[ch]),
+                .reads(reads), .level(r_level), .record(diag_status[ch*DIAG_BITS +: DIAG_BITS])
             );
 
             fifo_monitor monitor (

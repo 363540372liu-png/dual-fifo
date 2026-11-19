@@ -28,8 +28,15 @@ module tb_dual_fifo #(
         .write_status(write_status), .read_status(read_status)
     );
 
+    wire [147:0] diag_status = dut.diag_status;
+`ifdef COMPARE_BASE
+    base_compare #(STAGES,AF,AE) mirror(.w_almost_full(w_af),.r_almost_empty(r_ae),
+        .r_backpressure(r_bp),.*);
+`endif
     genvar ch;
     generate for (ch = 0; ch < 2; ch++) begin : test_ch
+        diag_check #(16,16,ch) diagnostic_check(rclk[ch],r_active[ch],r_req[ch],r_ready[ch],
+            r_empty[ch],read_status[ch*140+:140],diag_status[ch*74+:74]);
         time last_w, last_r;
         integer w_edges = 0, r_edges = 0, ties = 0, near_edges = 0;
         fifo_check #(.CH(ch), .STAGES(STAGES), .AF(AF), .AE(AE)) test (

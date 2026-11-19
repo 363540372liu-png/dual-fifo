@@ -75,6 +75,7 @@ module fifo_check #(
         w_data <= w_rng;
     end
 
+    integer burst_left=0;
     always @(negedge rclk) begin
         r_rng = next_rng(r_rng);
         case (stimulus)
@@ -84,6 +85,14 @@ module fifo_check #(
             3: begin
                 r_req <= (r_rng % 100 < 86);
                 r_ready <= (group_index % 29 < 18) && (r_rng[23:16] < 239);
+                if ($test$plusargs("diag_bursts")) begin
+                    if (burst_left==0 && r_rng[7:0]<18)
+                        burst_left = 1 + r_rng[16:11];
+                    if (burst_left>0) begin
+                        r_req <= 1; r_ready <= 0;
+                        burst_left = burst_left-1;
+                    end
+                end
             end
             default: begin r_req <= manual_r; r_ready <= manual_ready; end
         endcase

@@ -76,6 +76,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("build/regression"))
     parser.add_argument("--waves", type=Path, help="write a compressed nominal VCD to this directory")
     parser.add_argument("--case", choices=[case[0] for case in CASES])
+    parser.add_argument("--compare", action="store_true", help="lockstep baseline with random stall bursts")
     args = parser.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -83,6 +84,12 @@ def main():
         (out / stale).unlink(missing_ok=True)
 
     base = ["iverilog", "-g2012", "-Wall", "-Wno-timescale", "-s", "tb_dual_fifo"]
+    base.append("tb/diag_check.sv")
+    baseline_hashes = {}
+    if args.compare:
+        from reference import reference_sources
+        generated, baseline_hashes = reference_sources(out)
+        base.extend(["-DCOMPARE_BASE", str(generated), "tb/base_compare.sv"])
     run(["iverilog", "-g2001", "-Wall", "-s", "dual_async_fifo", "-t", "null", *RTL],
         out / "rtl_compile.log")
     metadata = {
@@ -90,7 +97,8 @@ def main():
         "iverilog": version(["iverilog", "-V"]),
         "vvp": version(["vvp", "-V"]),
         "sources_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
-                           for p in [*RTL, CHECKER, TOP, Path("scripts/regress.py")]},
+                           for p in [*RTL, CHECKER, TOP, Path("tb/diag_check.sv"), Path("tb/base_compare.sv"), Path("scripts/regress.py")]},
+        "baseline_sha256": baseline_hashes,
         "cases": {},
     }
     (out / "provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
@@ -103,6 +111,8 @@ def main():
             out / f"{name}.compile.log")
         command = ["vvp", binary, f"+seed={seed}", f"+phase={phase}", f"+groups={groups}",
                    f"+profile={profile}"]
+        if args.compare:
+            command.append("+diag_bursts")
         vcd = out / f"{name}.vcd"
         dump = args.waves and name == "nominal_coincident"
         if dump:

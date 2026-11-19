@@ -16,6 +16,10 @@ foreach ch {0 1} wp {10 14} rp {6 4} {
     set w_outputs [fifo_ports write_status [expr {$ch*75}] [expr {$ch*75+74}]]
     set r_outputs [concat [fifo_ports read_status [expr {$ch*140}] [expr {$ch*140+139}]] \
                            [fifo_ports r_data [expr {$ch*32}] [expr {$ch*32+31}]]]
+    # Default diagnostic configuration exports 74 bits per read domain.
+    if {[llength [get_ports -quiet {diag_status[0]}]]} {
+        set r_outputs [concat $r_outputs [fifo_ports diag_status [expr {$ch*74}] [expr {$ch*74+73}]]]
+    }
     foreach signal {w_full w_almost_full w_active} {
         set w_outputs [concat $w_outputs [fifo_ports $signal $ch $ch]]
     }

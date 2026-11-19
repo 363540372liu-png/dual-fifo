@@ -203,6 +203,9 @@ def main():
                 report = execute(["yosys", "-Q", "-s", finish], args.out / f"{name}_reset_buffers.log")
             mapped = module(gate_json)
             data["mapped_cell_count"] = len(mapped["cells"])
+            types = collections.Counter(cell["type"] for cell in mapped["cells"].values())
+            data["mapped_ff"] = sum(n for t,n in types.items() if t.startswith("DFF"))
+            data["mapped_comb"] = sum(types.values()) - data["mapped_ff"]
             area = re.search(r"Chip area for module .*?:\s*([0-9.]+)", report)
             if area:
                 data["mapped_liberty_area"] = float(area.group(1))

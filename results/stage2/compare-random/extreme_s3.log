@@ -1,0 +1,26 @@
+$ vvp results/stage2/compare-random/extreme_s3.vvp +seed=501 +phase=0 +groups=6000 +profile=1 +diag_bursts
+CONFIG seed=501 stages=3 profile=1 phase=0 groups=6000 aw=2000 ar=32000 bw=32000 br=2000 aw_phase=0 ar_phase=1000 bw_phase=0 br_phase=1000 AF=224 AE=32
+SCENARIO 6.1 PASS t_ps=28737018
+MODE ch=1 mode=1 groups=1500 w_req=200 r_req=23287 writes=200 reads=200
+MODE ch=0 mode=0 groups=1500 w_req=22313 r_req=137 writes=393 reads=137
+MODE ch=1 mode=2 groups=1500 w_req=1334 r_req=1660 writes=1334 reads=1333
+MODE ch=0 mode=1 groups=1500 w_req=254 r_req=1436 writes=253 reads=508
+MODE ch=1 mode=3 groups=1500 w_req=920 r_req=22995 writes=920 reads=921
+MODE ch=0 mode=2 groups=1500 w_req=1482 r_req=1437 writes=1482 reads=1347
+MODE ch=1 mode=0 groups=1500 w_req=1377 r_req=245 writes=500 reads=245
+MIX ch=1 groups=6000 elapsed_ps=192012000 w_req=3831 r_req=48187 writes=2954 reads=2699 ovf=877 unf=31844 bp_cycles=13644 overlap=424 inv_start=0 inv_end=255
+MODE ch=0 mode=3 groups=1500 w_req=14667 r_req=1440 writes=384 reads=264
+MIX ch=0 groups=6000 elapsed_ps=192012000 w_req=38716 r_req=4450 writes=2512 reads=2256 ovf=36204 unf=932 bp_cycles=1262 overlap=2051 inv_start=0 inv_end=256
+SCENARIO 6.2 PASS t_ps=229409018
+SCENARIO 6.3 PASS t_ps=239747018
+SCENARIO 6.4 PASS t_ps=259301018
+SCENARIO 6.5 PASS t_ps=281889018
+THROUGHPUT ch=1 elapsed_ps=76804800 writes=2400 reads=2400 inv_start=0 inv_end=0 latency_ps=8000
+THROUGHPUT ch=0 elapsed_ps=76804800 writes=2400 reads=2400 inv_start=256 inv_end=256 latency_ps=110000
+SCENARIO 6.6 PASS t_ps=436929018 joint=1111111
+RESET_RESTART PASS t_ps=446849032 writes_per_channel=257 reads_per_channel=257
+PHASE ties_a=13964 ties_b=13964 near_a=0 near_b=0
+COVER ch=0 level=11111 up=1111 down=1111 flags=1111 thresholds=1111 operations=111111 write_modes=1111 read_modes=1111 wrap=11 bp_lengths=111 reset_checks=2 w_release_checks=2 r_release_checks=2 write_checks=223037 read_checks=13936
+COVER ch=1 level=11111 up=1111 down=1111 flags=1111 thresholds=1111 operations=111111 write_modes=1111 read_modes=1111 wrap=11 bp_lengths=111 reset_checks=2 w_release_checks=2 r_release_checks=2 write_checks=13936 read_checks=223036
+FIFO_REGRESSION_PASS errors=0 t_ps=446849032
+tb/tb_dual_fifo.sv:299: $finish called at 446849032 (1ps)

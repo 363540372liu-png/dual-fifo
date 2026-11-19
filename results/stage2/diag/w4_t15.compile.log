@@ -1,0 +1,1 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=4 -Ptb_diag.T=15 -o results/stage2/diag/w4_t15.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv

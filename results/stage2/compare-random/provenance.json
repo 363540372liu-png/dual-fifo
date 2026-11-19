@@ -1,0 +1,24 @@
+{
+  "git_commit": "93b716743ef758b114919c584b2f3f28658d155d",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "sources_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "a875afd23497a76eb3b320d3fde4671ddfc3179cc74bed6e59f738b788a5a6ad",
+    "rtl/fifo_bp_diag.v": "11a93b120c9f2b525c5171fa0095d31869e051b6a0b003f0e755dceafd808996",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5",
+    "tb/fifo_check.sv": "61546a42bd222cc3b02ec472b5f2b5df7a7884aa560dc201023a5305a2c3584a",
+    "tb/tb_dual_fifo.sv": "4f1975b676b6e341b89640d7658ab6b78bc405a9fe6e74fde84d73d5fbe7fb75",
+    "tb/diag_check.sv": "8d853fb20387049e912b74a8c6419e5354610162ac8990992309e00f1db291b5",
+    "tb/base_compare.sv": "9a683d30a1f4966c22b158aaaad3c9aff0d40786df6b5197c3bedbfdecc2da3c",
+    "scripts/regress.py": "147bf6f16b60aa9381ae44307015146789d87c93976a2a4b4664518332dff924"
+  },
+  "baseline_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "9f5b2f70fb7044994f654667fdc7241fdf4745c3285189eb7d938f73c0b64c81",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5"
+  },
+  "cases": {}
+}

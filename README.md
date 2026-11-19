@@ -1,4 +1,31 @@
-# 双异步 FIFO 课程设计 · 基础版本
+# 双异步 FIFO 在线背压诊断版
+
+本版在 A、B 读域各增加一个独立诊断模块。课程报告、字段表和场景追踪见 [创新报告](INNOVATION_REPORT.md) 和 [验收矩阵](UPDATED_REQUIREMENTS_TRACEABILITY.md)。本轮证据在 `results/stage2/`。目录外的历史日志和基础版文档对应 v1.0。
+
+## 从解压目录复现
+
+在项目根目录运行 Bash，安装 Python 3.9+、Icarus Verilog（含 vvp）及 Yosys。源码压缩包内置基础标签导出的四个 RTL 文件，比较脚本仅为同时编译的基础模块更名。源码版本从 Git 或压缩包提交标识读取，实际 RTL 始终按文件计算 SHA-256。
+
+```bash
+python3 scripts/diagnostics.py                         # D1–D9、参数拒绝和故障注入
+python3 scripts/regress.py --waves build/waves          # 原输入矩阵 + 诊断逐拍检查
+python3 scripts/diagnostics.py --compare --out build/compare-directed
+python3 scripts/regress.py --compare --out build/compare-random  # D10、两版同拍比较
+bash scripts/ppa_pair.sh                                # 基础/创新 × 2/3 级通用综合
+```
+
+一键运行以上步骤可用 `bash scripts/stage2.sh`。若要复现报告中的单元映射、STA 与活动率功耗估算，先设置以下环境变量。两个版本使用相同的工具与脚本，新增输出沿用所属读域的 I/O 延迟和负载。综合输出在 `build/ppa-pair/{base,innovation}/`，原始网表位于日志中记录的临时目录。
+
+```bash
+export FIFO_LIB=/absolute/path/to/NangateOpenCellLibrary_typical.lib
+export FIFO_STA=/absolute/path/to/sta
+bash scripts/ppa_pair.sh
+```
+
+波形用 `gzip -dc results/stage2/diag/w16_t16.vcd.gz > diag.vcd` 解压，在 GTKWave 打开 `tb_diag` 的 `rclk`、`r_req`、`r_ready`、`r_backpressure` 和两路 `dut.channel[*].diagnostic`。D3 的第 16 个有效沿同时更新三个首次告警字段。
+
+## 基础版运行资料（历史）
+
 
 两个 32 bit × 256 通道，Verilog-2001 RTL，SystemVerilog 自检平台。A 的读写时钟频率比为 5∶3，B 为 7∶2，设计接受独立时钟。接口、边沿、复位行为和监控位段见 [ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
@@ -39,3 +66,12 @@ python3 scripts/synth.py --lib /path/to/NangateOpenCellLibrary_typical.lib \
 原始 ZIP 位于 Git 的 `original-baseline` 分支提交 `cf05527`，SHA-256 为 `D19A3C0D99ECFB52024D661972FEFF95CB2D51A52889FB723403F0B84054B60B`。基础开发位于 `fifo-base` 分支。课程原文件和旧报告仍在初始归档中。
 
 冻结标签为 `fifo-base-v1.0`。验证和 PPA 使用的源码提交及文件哈希见 [干净克隆验收日志](results/acceptance_audit.log)、[仿真汇总](results/verification/summary.json) 和 [PPA 汇总](results/ppa/summary.json)。用 `sha256sum -c results/SHA256SUMS` 可校验结果和 VCD 文件。
+
+## 独立复核随机波形
+
+```bash
+python3 scripts/regress.py --compare --case nominal_coincident --out build/burst-wave --waves build/burst-wave
+python3 scripts/burst_coverage.py build/burst-wave
+```
+
+最终交付可在根目录用 `sha256sum -c results/stage2/SHA256SUMS` 检查本阶段源码、文档、日志与压缩波形。各次运行的提交号与源文件哈希见对应的 summary.json。

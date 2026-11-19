@@ -1,0 +1,19 @@
+VCD info: dumpfile build/diag/debug.vcd opened for output.
+VECTOR ch=0 len=0 max=0 seen=0 events=0 cycles=0 first_reads=0 first_level=0
+D1 PASS
+VECTOR ch=0 len=0 max=4 seen=0 events=16 cycles=64 first_reads=0 first_level=0
+D2 PASS
+VECTOR ch=0 len=64 max=64 seen=1 events=1 cycles=64 first_reads=3 first_level=37
+D3 PASS
+VECTOR ch=0 len=15 max=15 seen=0 events=1 cycles=15 first_reads=0 first_level=0
+VECTOR ch=0 len=16 max=16 seen=1 events=1 cycles=16 first_reads=0 first_level=8
+VECTOR ch=0 len=17 max=17 seen=1 events=1 cycles=17 first_reads=0 first_level=8
+D4 PASS
+VECTOR ch=0 len=29 max=29 seen=1 events=2 cycles=46 first_reads=0 first_level=8
+D5 PASS
+VECTOR ch=0 len=0 max=0 seen=0 events=0 cycles=0 first_reads=0 first_level=0
+D6 PASS
+VECTOR ch=0 len=700 max=700 seen=1 events=1 cycles=700 first_reads=0 first_level=11
+D7 PASS
+FATAL: tb/diag_check.sv:34: FAIL DIAG ch=1 t=10326001 expected length=1 peak=1 seen=0 first=0/0 record=0000000000000000000
+       Time: 10326001  Scope: tb_diag.lane[1].check

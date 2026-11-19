@@ -1,0 +1,11 @@
+read_liberty -lib "/tmp/fifo-ppa.keMftj/NangateOpenCellLibrary_typical.lib"
+read_verilog rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v
+chparam -set SYNC_STAGES 3 dual_async_fifo
+synth -top dual_async_fifo -flatten
+dfflibmap -liberty "/tmp/fifo-ppa.keMftj/NangateOpenCellLibrary_typical.lib"
+abc -liberty "/tmp/fifo-ppa.keMftj/NangateOpenCellLibrary_typical.lib" -constr "/mnt/e/codex/课设/HDL/dual-fifo/constraints/nangate.abc"
+clean
+check -assert
+stat -liberty "/tmp/fifo-ppa.keMftj/NangateOpenCellLibrary_typical.lib"
+rename -enumerate -pattern mapped_%
+write_json "/tmp/fifo-ppa.keMftj/net-innovation/s3_before_reset_buffers.json"

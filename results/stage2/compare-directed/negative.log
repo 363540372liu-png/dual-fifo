@@ -1,0 +1,7 @@
+$ vvp results/stage2/compare-directed/negative.vvp
+VECTOR ch=0 len=0 max=0 seen=0 events=0 cycles=0 first_reads=0 first_level=0
+D1 PASS
+VECTOR ch=0 len=0 max=4 seen=0 events=16 cycles=64 first_reads=0 first_level=0
+D2 PASS
+FATAL: tb/diag_check.sv:34: FAIL DIAG ch=0 t=2097001 expected length=15 peak=15 seen=0 first=0/0 record=0003c003e0000000625
+       Time: 2097001  Scope: tb_diag.lane[0].check

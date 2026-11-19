@@ -1,0 +1,8 @@
+$ /tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Error: cannot read file /mnt/e/codex/课设/HDL/dual-fifo/build/deps/NangateOpenCellLibrary_typical.lib.

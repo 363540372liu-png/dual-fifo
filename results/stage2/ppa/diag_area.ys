@@ -1,0 +1,8 @@
+read_liberty -lib "/mnt/e/codex/课设/HDL/dual-fifo/build/deps/NangateOpenCellLibrary_typical.lib"
+read_verilog rtl/fifo_bp_diag.v
+synth -top fifo_bp_diag -flatten
+dfflibmap -liberty "/mnt/e/codex/课设/HDL/dual-fifo/build/deps/NangateOpenCellLibrary_typical.lib"
+abc -liberty "/mnt/e/codex/课设/HDL/dual-fifo/build/deps/NangateOpenCellLibrary_typical.lib" -constr constraints/nangate.abc
+clean
+check -assert
+stat -liberty "/mnt/e/codex/课设/HDL/dual-fifo/build/deps/NangateOpenCellLibrary_typical.lib"

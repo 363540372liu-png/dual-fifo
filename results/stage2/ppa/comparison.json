@@ -1,0 +1,90 @@
+{
+  "base": {
+    "s2": {
+      "mapped_ff": 16994,
+      "mapped_comb": 45394,
+      "mapped_liberty_area": 143718.47,
+      "control_ff_bits": 614,
+      "reset_tree_buffers": 40,
+      "setup_slack_ns": 0.9581,
+      "setup_path": [
+        "mapped_109733 (rising edge-triggered flip-flop clocked by r1')",
+        "mapped_109918 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "hold_slack_ns": 0.061,
+      "hold_path": [
+        "mapped_109706 (rising edge-triggered flip-flop clocked by r1)",
+        "mapped_109697 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "power_mW": [
+        22.42543,
+        22.85558
+      ]
+    },
+    "s3": {
+      "mapped_ff": 17030,
+      "mapped_comb": 45404,
+      "mapped_liberty_area": 143918.768,
+      "control_ff_bits": 650,
+      "reset_tree_buffers": 40,
+      "setup_slack_ns": 0.9205,
+      "setup_path": [
+        "mapped_110162 (rising edge-triggered flip-flop clocked by r1')",
+        "mapped_110315 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "hold_slack_ns": 0.061,
+      "hold_path": [
+        "mapped_110085 (rising edge-triggered flip-flop clocked by r1)",
+        "mapped_110076 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "power_mW": [
+        22.48281,
+        22.912519999999997
+      ]
+    }
+  },
+  "innovation": {
+    "s2": {
+      "mapped_ff": 17142,
+      "mapped_comb": 45782,
+      "mapped_liberty_area": 145011.23,
+      "control_ff_bits": 762,
+      "reset_tree_buffers": 48,
+      "setup_slack_ns": 0.9101,
+      "setup_path": [
+        "mapped_111697 (rising edge-triggered flip-flop clocked by r1')",
+        "mapped_111882 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "hold_slack_ns": 0.061,
+      "hold_path": [
+        "mapped_111670 (rising edge-triggered flip-flop clocked by r1)",
+        "mapped_111661 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "power_mW": [
+        23.10198,
+        23.53736
+      ]
+    },
+    "s3": {
+      "mapped_ff": 17178,
+      "mapped_comb": 45794,
+      "mapped_liberty_area": 145214.188,
+      "control_ff_bits": 798,
+      "reset_tree_buffers": 50,
+      "setup_slack_ns": 0.9032,
+      "setup_path": [
+        "mapped_112094 (rising edge-triggered flip-flop clocked by r1')",
+        "mapped_112247 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "hold_slack_ns": 0.061,
+      "hold_path": [
+        "mapped_112017 (rising edge-triggered flip-flop clocked by r1)",
+        "mapped_112008 (rising edge-triggered flip-flop clocked by r1)"
+      ],
+      "power_mW": [
+        23.16563,
+        23.599970000000003
+      ]
+    }
+  }
+}

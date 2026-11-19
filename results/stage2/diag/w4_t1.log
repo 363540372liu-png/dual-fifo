@@ -1,0 +1,6 @@
+$ vvp results/stage2/diag/w4_t1.vvp
+VECTOR ch=0 len=15 max=15 seen=1 events=1 cycles=20 first_reads=2 first_level=6
+VECTOR ch=0 len=1 max=1 seen=1 events=1 cycles=1 first_reads=0 first_level=4
+D9 PASS width=4 threshold=1
+DIAG_PASS checks_A=53 checks_B=79
+tb/tb_diag.sv:120: $finish called at 387002 (1ps)

@@ -1,0 +1,216 @@
+$ yosys -Q -s /tmp/fifo-ppa.keMftj/log-innovation/s3_reset_buffers.ys
+
+-- Executing script file `/tmp/fifo-ppa.keMftj/log-innovation/s3_reset_buffers.ys' --
+
+1. Executing JSON frontend.
+Importing module dual_async_fifo from JSON tree.
+Importing module XOR2_X2 from JSON tree.
+Importing module XOR2_X1 from JSON tree.
+Importing module XNOR2_X2 from JSON tree.
+Importing module XNOR2_X1 from JSON tree.
+Importing module TLAT_X1 from JSON tree.
+Importing module TINV_X1 from JSON tree.
+Importing module TBUF_X8 from JSON tree.
+Importing module TBUF_X4 from JSON tree.
+Importing module TBUF_X2 from JSON tree.
+Importing module TBUF_X16 from JSON tree.
+Importing module TBUF_X1 from JSON tree.
+Importing module TAPCELL_X1 from JSON tree.
+Importing module SDFF_X2 from JSON tree.
+Importing module SDFF_X1 from JSON tree.
+Importing module SDFFS_X2 from JSON tree.
+Importing module SDFFS_X1 from JSON tree.
+Importing module SDFFR_X2 from JSON tree.
+Importing module SDFFR_X1 from JSON tree.
+Importing module SDFFRS_X2 from JSON tree.
+Importing module SDFFRS_X1 from JSON tree.
+Importing module OR4_X4 from JSON tree.
+Importing module OR4_X2 from JSON tree.
+Importing module OR4_X1 from JSON tree.
+Importing module OR3_X4 from JSON tree.
+Importing module OR3_X2 from JSON tree.
+Importing module OR3_X1 from JSON tree.
+Importing module OR2_X4 from JSON tree.
+Importing module OR2_X2 from JSON tree.
+Importing module OR2_X1 from JSON tree.
+Importing module OAI33_X1 from JSON tree.
+Importing module OAI22_X4 from JSON tree.
+Importing module OAI22_X2 from JSON tree.
+Importing module OAI22_X1 from JSON tree.
+Importing module OAI222_X4 from JSON tree.
+Importing module OAI222_X2 from JSON tree.
+Importing module OAI222_X1 from JSON tree.
+Importing module OAI221_X4 from JSON tree.
+Importing module OAI221_X2 from JSON tree.
+Importing module OAI221_X1 from JSON tree.
+Importing module OAI21_X4 from JSON tree.
+Importing module OAI21_X2 from JSON tree.
+Importing module OAI21_X1 from JSON tree.
+Importing module OAI211_X4 from JSON tree.
+Importing module OAI211_X2 from JSON tree.
+Importing module OAI211_X1 from JSON tree.
+Importing module NOR4_X4 from JSON tree.
+Importing module NOR4_X2 from JSON tree.
+Importing module NOR4_X1 from JSON tree.
+Importing module NOR3_X4 from JSON tree.
+Importing module NOR3_X2 from JSON tree.
+Importing module NOR3_X1 from JSON tree.
+Importing module NOR2_X4 from JSON tree.
+Importing module NOR2_X2 from JSON tree.
+Importing module NOR2_X1 from JSON tree.
+Importing module NAND4_X4 from JSON tree.
+Importing module NAND4_X2 from JSON tree.
+Importing module NAND4_X1 from JSON tree.
+Importing module NAND3_X4 from JSON tree.
+Importing module NAND3_X2 from JSON tree.
+Importing module NAND3_X1 from JSON tree.
+Importing module NAND2_X4 from JSON tree.
+Importing module NAND2_X2 from JSON tree.
+Importing module NAND2_X1 from JSON tree.
+Importing module MUX2_X2 from JSON tree.
+Importing module MUX2_X1 from JSON tree.
+Importing module LOGIC1_X1 from JSON tree.
+Importing module LOGIC0_X1 from JSON tree.
+Importing module INV_X8 from JSON tree.
+Importing module INV_X4 from JSON tree.
+Importing module INV_X32 from JSON tree.
+Importing module INV_X2 from JSON tree.
+Importing module INV_X16 from JSON tree.
+Importing module INV_X1 from JSON tree.
+Importing module HA_X1 from JSON tree.
+Importing module FILLCELL_X8 from JSON tree.
+Importing module FILLCELL_X4 from JSON tree.
+Importing module FILLCELL_X32 from JSON tree.
+Importing module FILLCELL_X2 from JSON tree.
+Importing module FILLCELL_X16 from JSON tree.
+Importing module FILLCELL_X1 from JSON tree.
+Importing module FA_X1 from JSON tree.
+Importing module DLL_X2 from JSON tree.
+Importing module DLL_X1 from JSON tree.
+Importing module DLH_X2 from JSON tree.
+Importing module DLH_X1 from JSON tree.
+Importing module DFF_X2 from JSON tree.
+Importing module DFF_X1 from JSON tree.
+Importing module DFFS_X2 from JSON tree.
+Importing module DFFS_X1 from JSON tree.
+Importing module DFFR_X2 from JSON tree.
+Importing module DFFR_X1 from JSON tree.
+Importing module DFFRS_X2 from JSON tree.
+Importing module DFFRS_X1 from JSON tree.
+Importing module CLKGATE_X8 from JSON tree.
+Importing module CLKGATE_X4 from JSON tree.
+Importing module CLKGATE_X2 from JSON tree.
+Importing module CLKGATE_X1 from JSON tree.
+Importing module CLKGATETST_X8 from JSON tree.
+Importing module CLKGATETST_X4 from JSON tree.
+Importing module CLKGATETST_X2 from JSON tree.
+Importing module CLKGATETST_X1 from JSON tree.
+Importing module CLKBUF_X3 from JSON tree.
+Importing module CLKBUF_X2 from JSON tree.
+Importing module CLKBUF_X1 from JSON tree.
+Importing module BUF_X8 from JSON tree.
+Importing module BUF_X4 from JSON tree.
+Importing module BUF_X32 from JSON tree.
+Importing module BUF_X2 from JSON tree.
+Importing module BUF_X16 from JSON tree.
+Importing module BUF_X1 from JSON tree.
+Importing module AOI22_X4 from JSON tree.
+Importing module AOI22_X2 from JSON tree.
+Importing module AOI22_X1 from JSON tree.
+Importing module AOI222_X4 from JSON tree.
+Importing module AOI222_X2 from JSON tree.
+Importing module AOI222_X1 from JSON tree.
+Importing module AOI221_X4 from JSON tree.
+Importing module AOI221_X2 from JSON tree.
+Importing module AOI221_X1 from JSON tree.
+Importing module AOI21_X4 from JSON tree.
+Importing module AOI21_X2 from JSON tree.
+Importing module AOI21_X1 from JSON tree.
+Importing module AOI211_X4 from JSON tree.
+Importing module AOI211_X2 from JSON tree.
+Importing module AOI211_X1 from JSON tree.
+Importing module ANTENNA_X1 from JSON tree.
+Importing module AND4_X4 from JSON tree.
+Importing module AND4_X2 from JSON tree.
+Importing module AND4_X1 from JSON tree.
+Importing module AND3_X4 from JSON tree.
+Importing module AND3_X2 from JSON tree.
+Importing module AND3_X1 from JSON tree.
+Importing module AND2_X4 from JSON tree.
+Importing module AND2_X2 from JSON tree.
+Importing module AND2_X1 from JSON tree.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \dual_async_fifo
+
+2.2. Analyzing design hierarchy..
+Top module:  \dual_async_fifo
+Removed 0 unused modules.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module dual_async_fifo...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== dual_async_fifo ===
+
+   Number of wires:              63555
+   Number of wire bits:          83429
+   Number of public wires:       63555
+   Number of public wire bits:   83429
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              62972
+     AND2_X1                       126
+     AND3_X1                        88
+     AND4_X1                        26
+     AOI211_X1                      16
+     AOI211_X2                       2
+     AOI21_X1                     4255
+     AOI21_X2                        2
+     AOI221_X1                    2044
+     AOI22_X1                       17
+     AOI22_X2                        2
+     BUF_X1                       3175
+     BUF_X2                         50
+     BUF_X4                          1
+     CLKBUF_X1                    2964
+     CLKBUF_X3                       1
+     DFFR_X1                       790
+     DFFS_X1                         4
+     DFF_X1                      16384
+     INV_X1                        116
+     MUX2_X1                     24874
+     MUX2_X2                         2
+     NAND2_X1                     4517
+     NAND3_X1                      124
+     NAND4_X1                       32
+     NOR2_X1                      1220
+     NOR3_X1                        55
+     NOR4_X1                        32
+     OAI211_X1                     264
+     OAI21_X1                     1188
+     OAI21_X2                        4
+     OAI221_X1                       4
+     OAI22_X1                        9
+     OAI22_X2                        1
+     OR2_X1                         44
+     OR3_X1                          7
+     OR4_X1                          2
+     XNOR2_X1                      246
+     XNOR2_X2                        5
+     XOR2_X1                       257
+     XOR2_X2                        22
+
+   Chip area for module '\dual_async_fifo': 145214.188000
+
+5. Executing Verilog backend.
+Dumping module `\dual_async_fifo'.
+
+End of script. Logfile hash: 5d919255d4, CPU: user 1.26s system 0.24s, MEM: 477.53 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 65% 2x read_json (0 sec), 16% 2x write_verilog (0 sec), ...

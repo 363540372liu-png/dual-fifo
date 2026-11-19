@@ -1,0 +1,4 @@
+$ vvp results/stage2/compare-random/negative_compare.vvp +seed=17
+CONFIG seed=17 stages=2 profile=0 phase=0 groups=6000 aw=10000 ar=6000 bw=14000 br=4000 aw_phase=0 ar_phase=0 bw_phase=0 br_phase=1000 AF=224 AE=32
+FATAL: results/stage2/compare-random/negative_checker.sv:215: FAIL SCOREBOARD_DATA ch=0 t=315002 index=0 expected=94f5b9c3 got=94f5b9c2
+       Time: 315002  Scope: tb_dual_fifo.test_ch[0].test.read_monitor

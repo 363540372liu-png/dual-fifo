@@ -1,5 +1,17 @@
 # 变更记录
 
+## 第二阶段 · 在线背压诊断
+
+|改动|目的|验证依据|
+|---|---|---|
+|provenance.py、归档提交标记、regress/synth 版本读取|支持解压目录，保留逐文件 SHA-256|preflight 的完整无 Git 回归、ppa/base 的归档来源|
+|fifo_check 增加沿间 Almost 监视|补全 6.4 的毛刺检查|原阈值与替代阈值矩阵|
+|fifo_bp_diag 与顶层旁路实例|两路独立的长度、最大值、粘滞位和首次现场|D1–D9、逐拍检查、4 位饱和与非法参数|
+|diag_check、tb_diag、diagnostics.py|真实 FIFO 驱动与独立参考状态，1 ps 后比较|D1–D9、提前触发负例；修复 D8 定向驱动的时钟索引|
+|fifo_check 突发模式、tb_dual_fifo 与 base_compare、reference.py|在旧测试中加入读沿诊断检查，冻结源码同激励比较|原矩阵和随机长短阻塞矩阵各 8 配置、VCD 离线复算|
+|nominal.sdc、synth.py、ppa_pair.sh、diag_area.sh|读域诊断输出约束，提取映射 FF/组合单元，同条件重跑两版|两版各两次全顶层综合、STA、活动率功耗；独立模块面积|
+|stage2.sh、报告、矩阵、提示词及归档|支持干净环境复现、证据定位与教学展示|源码/结果校验清单、README 运行入口|
+
 ## 基础版本
 
 - 原始课程工程以 ZIP 形式保存在 `original-baseline`，原来共用一对时钟的两通道实例无法同时满足两组频率比。基础开发分支 `fifo-base` 提供四个独立顶层时钟。验收看回归的 `CONFIG`、`PHASE` 和六场景结果。

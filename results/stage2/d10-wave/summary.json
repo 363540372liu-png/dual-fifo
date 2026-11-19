@@ -1,0 +1,219 @@
+{
+  "git_commit": "f3360644eb4cc9a59c0a70c40c46ce9cbea265d8",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "sources_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "a875afd23497a76eb3b320d3fde4671ddfc3179cc74bed6e59f738b788a5a6ad",
+    "rtl/fifo_bp_diag.v": "11a93b120c9f2b525c5171fa0095d31869e051b6a0b003f0e755dceafd808996",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5",
+    "tb/fifo_check.sv": "61546a42bd222cc3b02ec472b5f2b5df7a7884aa560dc201023a5305a2c3584a",
+    "tb/tb_dual_fifo.sv": "4f1975b676b6e341b89640d7658ab6b78bc405a9fe6e74fde84d73d5fbe7fb75",
+    "tb/diag_check.sv": "8d853fb20387049e912b74a8c6419e5354610162ac8990992309e00f1db291b5",
+    "tb/base_compare.sv": "9a683d30a1f4966c22b158aaaad3c9aff0d40786df6b5197c3bedbfdecc2da3c",
+    "scripts/regress.py": "147bf6f16b60aa9381ae44307015146789d87c93976a2a4b4664518332dff924"
+  },
+  "baseline_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "9f5b2f70fb7044994f654667fdc7241fdf4745c3285189eb7d938f73c0b64c81",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5"
+  },
+  "cases": {
+    "nominal_coincident": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 17,
+          "stages": 2,
+          "profile": 0,
+          "phase": 0,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 0,
+          "ar_phase": 0,
+          "bw_phase": 0,
+          "br_phase": 1000,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3835,
+          "r_req": 6353,
+          "writes": 2441,
+          "reads": 2202,
+          "ovf": 1394,
+          "unf": 2026,
+          "bp_cycles": 2125,
+          "overlap": 994,
+          "inv_start": 0,
+          "inv_end": 239
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3835,
+          "r_req": 11804,
+          "writes": 2631,
+          "reads": 2375,
+          "ovf": 1204,
+          "unf": 4975,
+          "bp_cycles": 4454,
+          "overlap": 669,
+          "inv_start": 0,
+          "inv_end": 256
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1401,
+          "r_req": 112,
+          "writes": 368,
+          "reads": 112
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 173,
+          "r_req": 5091,
+          "writes": 173,
+          "reads": 173
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 178,
+          "r_req": 2441,
+          "writes": 176,
+          "reads": 432
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1363,
+          "r_req": 1480,
+          "writes": 1363,
+          "reads": 1342
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1337,
+          "r_req": 1392,
+          "writes": 1337,
+          "reads": 1283
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 919,
+          "r_req": 2408,
+          "writes": 560,
+          "reads": 375
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 911,
+          "r_req": 5086,
+          "writes": 911,
+          "reads": 714
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1388,
+          "r_req": 147,
+          "writes": 184,
+          "reads": 146
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2401,
+          "reads": 2400,
+          "inv_start": 2,
+          "inv_end": 3,
+          "latency_ps": 14000
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 10000
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 6296,
+          "ties_b": 6746,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18855,
+          "read_checks": 31429
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13467,
+          "read_checks": 47145
+        }
+      ]
+    }
+  }
+}

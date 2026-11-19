@@ -1,0 +1,2908 @@
+$ /tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+CDC endpoints ch=0 Gray launch/capture=9x2 sync_stages=2 saved_read_bits=32
+CDC endpoints ch=1 Gray launch/capture=9x2 sync_stages=2 saved_read_bits=32
+=== CHECK SETUP (arst_n has a deliberate asynchronous exception) ===
+Warning: There is 1 input port missing set_input_delay.
+  arst_n
+Warning: There are 4 unconstrained endpoints.
+  mapped_109734/D
+  mapped_109769/D
+  mapped_110903/D
+  mapped_110906/D
+=== SAME CLOCK w0 (max and min) ===
+Startpoint: mapped_110905 (rising edge-triggered flip-flop clocked by w0')
+Endpoint: mapped_109983 (removal check against rising-edge clock w0)
+Path Group: **async_default**
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   5.0000    5.0000   clock w0' (rise edge)
+   0.0000    5.0000   clock network delay (ideal)
+   0.0000    5.0000 ^ mapped_110905/CK (DFFR_X1)
+   0.1525    5.1525 ^ mapped_110905/Q (DFFR_X1)
+   0.0720    5.2245 ^ reset_tree_w0_0/Z (BUF_X2)
+   0.0000    5.2245 ^ mapped_109983/RN (DFFR_X1)
+             5.2245   data arrival time
+
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109983/CK (DFFR_X1)
+   0.2388    0.2588   library removal time
+             0.2588   data required time
+-------------------------------------------------------------
+             0.2588   data required time
+            -5.2245   data arrival time
+-------------------------------------------------------------
+             4.9657   slack (MET)
+
+
+Startpoint: mapped_110893 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110884 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110893/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_110893/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_110884/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_110884/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_110905 (rising edge-triggered flip-flop clocked by w0')
+Endpoint: mapped_109983 (recovery check against rising-edge clock w0)
+Path Group: **async_default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   5.0000    5.0000   clock w0' (rise edge)
+   0.0000    5.0000   clock network delay (ideal)
+   0.0000    5.0000 ^ mapped_110905/CK (DFFR_X1)
+   0.1525    5.1525 ^ mapped_110905/Q (DFFR_X1)
+   0.0720    5.2245 ^ reset_tree_w0_0/Z (BUF_X2)
+   0.0000    5.2245 ^ mapped_109983/RN (DFFR_X1)
+             5.2245   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_109983/CK (DFFR_X1)
+   0.0500    9.9500   library recovery time
+             9.9500   data required time
+-------------------------------------------------------------
+             9.9500   data required time
+            -5.2245   data arrival time
+-------------------------------------------------------------
+             4.7255   slack (MET)
+
+
+Startpoint: mapped_110905 (rising edge-triggered flip-flop clocked by w0')
+Endpoint: mapped_110972 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   5.0000    5.0000   clock w0' (rise edge)
+   0.0000    5.0000   clock network delay (ideal)
+   0.0000    5.0000 ^ mapped_110905/CK (DFFR_X1)
+   0.1525    5.1525 ^ mapped_110905/Q (DFFR_X1)
+   0.0427    5.1952 v mapped_62285/ZN (NAND3_X1)
+   0.0913    5.2865 ^ mapped_62286/ZN (NOR3_X1)
+   0.0578    5.3443 ^ mapped_62297/ZN (AND2_X1)
+   0.0184    5.3627 v mapped_62298/ZN (NAND2_X1)
+   0.0873    5.4500 ^ mapped_62299/ZN (XNOR2_X1)
+   0.0625    5.5125 ^ mapped_62300/ZN (XNOR2_X1)
+   0.0205    5.5330 v mapped_62327/ZN (OAI21_X1)
+   0.0636    5.5966 ^ mapped_62329/ZN (AOI21_X1)
+   0.0402    5.6368 v mapped_62341/ZN (OAI221_X1)
+   0.0436    5.6804 v mapped_62349/ZN (XNOR2_X1)
+   0.0188    5.6992 ^ mapped_62350/ZN (NAND2_X1)
+   0.0000    5.6992 ^ mapped_110972/D (DFFR_X1)
+             5.6992   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110972/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -5.6992   data arrival time
+-------------------------------------------------------------
+             4.1677   slack (MET)
+
+
+=== SAME CLOCK r0 (max and min) ===
+Startpoint: mapped_110902 (rising edge-triggered flip-flop clocked by r0')
+Endpoint: mapped_110834 (removal check against rising-edge clock r0)
+Path Group: **async_default**
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   3.0000    3.0000   clock r0' (rise edge)
+   0.0000    3.0000   clock network delay (ideal)
+   0.0000    3.0000 ^ mapped_110902/CK (DFFR_X1)
+   0.1847    3.1847 ^ mapped_110902/Q (DFFR_X1)
+   0.0739    3.2586 ^ reset_tree_r0_0/Z (BUF_X2)
+   0.0000    3.2587 ^ mapped_110834/RN (DFFR_X1)
+             3.2587   data arrival time
+
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_110834/CK (DFFR_X1)
+   0.2389    0.2589   library removal time
+             0.2589   data required time
+-------------------------------------------------------------
+             0.2589   data required time
+            -3.2587   data arrival time
+-------------------------------------------------------------
+             2.9997   slack (MET)
+
+
+Startpoint: mapped_110843 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110834 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110843/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_110843/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_110834/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_110834/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_110902 (rising edge-triggered flip-flop clocked by r0')
+Endpoint: mapped_110834 (recovery check against rising-edge clock r0)
+Path Group: **async_default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   3.0000    3.0000   clock r0' (rise edge)
+   0.0000    3.0000   clock network delay (ideal)
+   0.0000    3.0000 ^ mapped_110902/CK (DFFR_X1)
+   0.1847    3.1847 ^ mapped_110902/Q (DFFR_X1)
+   0.0739    3.2586 ^ reset_tree_r0_0/Z (BUF_X2)
+   0.0000    3.2587 ^ mapped_110834/RN (DFFR_X1)
+             3.2587   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110834/CK (DFFR_X1)
+   0.0500    5.9500   library recovery time
+             5.9500   data required time
+-------------------------------------------------------------
+             5.9500   data required time
+            -3.2587   data arrival time
+-------------------------------------------------------------
+             2.6913   slack (MET)
+
+
+Startpoint: mapped_110902 (rising edge-triggered flip-flop clocked by r0')
+Endpoint: mapped_111055 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   3.0000    3.0000   clock r0' (rise edge)
+   0.0000    3.0000   clock network delay (ideal)
+   0.0000    3.0000 ^ mapped_110902/CK (DFFR_X1)
+   0.1847    3.1847 ^ mapped_110902/Q (DFFR_X1)
+   0.0264    3.2110 v mapped_62355/ZN (NAND2_X1)
+   0.0398    3.2508 ^ mapped_62356/ZN (INV_X1)
+   0.0156    3.2664 v mapped_62414/ZN (NAND2_X1)
+   0.0755    3.3419 v mapped_62415/ZN (OR2_X1)
+   0.0666    3.4086 v mapped_90764/ZN (OR2_X1)
+   0.1185    3.5271 ^ mapped_90797/ZN (NOR4_X1)
+   0.0702    3.5973 ^ mapped_90801/ZN (AND3_X1)
+   0.0410    3.6383 ^ mapped_90804/ZN (AND2_X1)
+   0.0443    3.6826 ^ mapped_90806/ZN (AND2_X1)
+   0.0657    3.7483 ^ mapped_90809/ZN (AND3_X1)
+   0.0326    3.7809 v mapped_90814/ZN (NAND3_X1)
+   0.0587    3.8396 ^ mapped_90817/ZN (NOR2_X1)
+   0.0349    3.8745 v mapped_90821/ZN (NAND3_X1)
+   0.0480    3.9225 ^ mapped_90824/ZN (NOR2_X1)
+   0.0201    3.9426 v mapped_90826/ZN (NAND2_X1)
+   0.0386    3.9813 v mapped_90827/ZN (XNOR2_X1)
+   0.0000    3.9813 v mapped_111055/D (DFFR_X1)
+             3.9813   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_111055/CK (DFFR_X1)
+  -0.0408    5.8592   library setup time
+             5.8592   data required time
+-------------------------------------------------------------
+             5.8592   data required time
+            -3.9813   data arrival time
+-------------------------------------------------------------
+             1.8779   slack (MET)
+
+
+=== READ PORT 0 FROM READ DOMAIN ===
+Startpoint: mapped_110940 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: r_data[0] (output port clocked by r0)
+Path Group: r0
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110940/CK (DFFR_X1)
+   0.0882    0.0882 v mapped_110940/Q (DFFR_X1)
+   0.0150    0.1031 ^ mapped_74195/ZN (NAND2_X1)
+   0.0196    0.1227 v mapped_75034/ZN (OAI21_X1)
+   0.0000    0.1227 v r_data[0] (out)
+             0.1227   data arrival time
+
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+   0.0000    0.0200   output external delay
+             0.0200   data required time
+-------------------------------------------------------------
+             0.0200   data required time
+            -0.1227   data arrival time
+-------------------------------------------------------------
+             0.1027   slack (MET)
+
+
+Startpoint: mapped_110902 (rising edge-triggered flip-flop clocked by r0')
+Endpoint: r_data[0] (output port clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   3.0000    3.0000   clock r0' (rise edge)
+   0.0000    3.0000   clock network delay (ideal)
+   0.0000    3.0000 ^ mapped_110902/CK (DFFR_X1)
+   0.1847    3.1847 ^ mapped_110902/Q (DFFR_X1)
+   0.0264    3.2110 v mapped_62355/ZN (NAND2_X1)
+   0.0701    3.2811 v mapped_74193/Z (CLKBUF_X1)
+   0.0916    3.3727 v mapped_75033/Z (CLKBUF_X1)
+   0.0650    3.4377 ^ mapped_75034/ZN (OAI21_X1)
+   0.0000    3.4377 ^ r_data[0] (out)
+             3.4377   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+  -0.4000    5.5000   output external delay
+             5.5000   data required time
+-------------------------------------------------------------
+             5.5000   data required time
+            -3.4377   data arrival time
+-------------------------------------------------------------
+             2.0623   slack (MET)
+
+
+=== READ POINTER 0 TO READ PORT ===
+Startpoint: mapped_111015 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: r_data[21] (output port clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_111015/CK (DFFR_X1)
+   0.0983    0.0983 ^ mapped_111015/Q (DFFR_X1)
+   0.0530    0.1513 ^ mapped_74208/Z (BUF_X1)
+   0.0598    0.2110 ^ mapped_74209/Z (BUF_X1)
+   0.0598    0.2708 ^ mapped_74575/Z (BUF_X1)
+   0.0825    0.3533 ^ mapped_81425/Z (BUF_X1)
+   0.0455    0.3988 ^ mapped_82504/Z (MUX2_X1)
+   0.0154    0.4142 v mapped_82505/ZN (AOI21_X1)
+   0.0831    0.4974 ^ mapped_82510/ZN (AOI221_X1)
+   0.0113    0.5087 v mapped_82521/ZN (NOR2_X1)
+   0.0319    0.5406 ^ mapped_82523/ZN (OAI211_X1)
+   0.0209    0.5615 v mapped_82567/ZN (OAI21_X1)
+   0.0596    0.6210 v mapped_82568/Z (MUX2_X1)
+   0.0636    0.6846 v mapped_82569/Z (MUX2_X1)
+   0.0464    0.7310 ^ mapped_82570/ZN (OAI21_X1)
+   0.0000    0.7310 ^ r_data[21] (out)
+             0.7310   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+  -0.4000    5.5000   output external delay
+             5.5000   data required time
+-------------------------------------------------------------
+             5.5000   data required time
+            -0.7310   data arrival time
+-------------------------------------------------------------
+             4.7690   slack (MET)
+
+
+=== BUNDLED RAM 0 WRITE CLOCK TO READ PORT ===
+Startpoint: mapped_123032 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: r_data[21] (output port)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_123032/CK (DFF_X1)
+   0.0872    0.0872 ^ mapped_123032/Q (DFF_X1)
+   0.0372    0.1244 ^ mapped_82493/Z (MUX2_X1)
+   0.0154    0.1398 v mapped_82494/ZN (AOI21_X1)
+   0.0820    0.2218 ^ mapped_82500/ZN (AOI221_X1)
+   0.0247    0.2465 v mapped_82501/ZN (OAI21_X1)
+   0.0273    0.2737 ^ mapped_82523/ZN (OAI211_X1)
+   0.0209    0.2946 v mapped_82567/ZN (OAI21_X1)
+   0.0596    0.3541 v mapped_82568/Z (MUX2_X1)
+   0.0636    0.4177 v mapped_82569/Z (MUX2_X1)
+   0.0464    0.4641 ^ mapped_82570/ZN (OAI21_X1)
+   0.0000    0.4641 ^ r_data[21] (out)
+             0.4641   data arrival time
+
+  11.6000   11.6000   max_delay
+  -0.4000   11.2000   output external delay
+            11.2000   data required time
+-------------------------------------------------------------
+            11.2000   data required time
+            -0.4641   data arrival time
+-------------------------------------------------------------
+            10.7359   slack (MET)
+
+
+=== BUNDLED RAM 0 WRITE CLOCK TO LAST-READ DFF ===
+Startpoint: mapped_123032 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110961 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_123032/CK (DFF_X1)
+   0.0872    0.0872 ^ mapped_123032/Q (DFF_X1)
+   0.0372    0.1244 ^ mapped_82493/Z (MUX2_X1)
+   0.0154    0.1398 v mapped_82494/ZN (AOI21_X1)
+   0.0820    0.2218 ^ mapped_82500/ZN (AOI221_X1)
+   0.0247    0.2465 v mapped_82501/ZN (OAI21_X1)
+   0.0273    0.2737 ^ mapped_82523/ZN (OAI211_X1)
+   0.0209    0.2946 v mapped_82567/ZN (OAI21_X1)
+   0.0596    0.3541 v mapped_82568/Z (MUX2_X1)
+   0.0636    0.4177 v mapped_82569/Z (MUX2_X1)
+   0.0265    0.4442 ^ mapped_90646/ZN (OAI21_X1)
+   0.0000    0.4442 ^ mapped_110961/D (DFFR_X1)
+             0.4442   data arrival time
+
+  11.6000   11.6000   max_delay
+  -0.0363   11.5637   library setup time
+            11.5637   data required time
+-------------------------------------------------------------
+            11.5637   data required time
+            -0.4442   data arrival time
+-------------------------------------------------------------
+            11.1195   slack (MET)
+
+
+=== GRAY 0 INTO write ===
+Startpoint: mapped_111023 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110901 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111023/CK (DFFR_X1)
+   0.1119    0.1119 ^ mapped_111023/Q (DFFR_X1)
+   0.0000    0.1119 ^ mapped_110901/D (DFFR_X1)
+             0.1119   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0361    5.7639   library setup time
+             5.7639   data required time
+-------------------------------------------------------------
+             5.7639   data required time
+            -0.1119   data arrival time
+-------------------------------------------------------------
+             5.6520   slack (MET)
+
+
+Startpoint: mapped_111007 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110893 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111007/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111007/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110893/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111008 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110894 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111008/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111008/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110894/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111009 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110895 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111009/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111009/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110895/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111010 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110896 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111010/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111010/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110896/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111011 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110897 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111011/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111011/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110897/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111012 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110898 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111012/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111012/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110898/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111013 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110899 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111013/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111013/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110899/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111014 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110900 (rising edge-triggered flip-flop clocked by w0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111014/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111014/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110900/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+=== SYNC RESOLUTION 0 INTO write STAGE 0 TO 1 ===
+Startpoint: mapped_110893 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110884 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110893/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110893/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110884/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110884/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110894 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110885 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110894/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110894/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110885/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110885/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110895 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110886 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110895/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110895/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110886/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110886/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110896 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110887 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110896/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110896/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110887/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110887/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110897 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110888 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110897/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110897/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110888/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110888/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110898 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110889 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110898/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110898/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110889/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110889/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110899 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110890 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110899/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110899/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110890/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110890/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110900 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110891 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110900/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110900/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110891/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110891/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+Startpoint: mapped_110901 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110892 (rising edge-triggered flip-flop clocked by w0)
+Path Group: w0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110901/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110901/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110892/D (DFFR_X1)
+             0.0987   data arrival time
+
+  10.0000   10.0000   clock w0 (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+  -0.1000    9.9000   clock uncertainty
+   0.0000    9.9000   clock reconvergence pessimism
+             9.9000 ^ mapped_110892/CK (DFFR_X1)
+  -0.0331    9.8669   library setup time
+             9.8669   data required time
+-------------------------------------------------------------
+             9.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             9.7682   slack (MET)
+
+
+=== GRAY 0 INTO read ===
+Startpoint: mapped_111194 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110851 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111194/CK (DFFR_X1)
+   0.1119    0.1119 ^ mapped_111194/Q (DFFR_X1)
+   0.0000    0.1119 ^ mapped_110851/D (DFFR_X1)
+             0.1119   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0361    5.7639   library setup time
+             5.7639   data required time
+-------------------------------------------------------------
+             5.7639   data required time
+            -0.1119   data arrival time
+-------------------------------------------------------------
+             5.6520   slack (MET)
+
+
+Startpoint: mapped_111195 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110843 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111195/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111195/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110843/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111196 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110844 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111196/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111196/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110844/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111197 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110845 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111197/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111197/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110845/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111198 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110846 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111198/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111198/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110846/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111199 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110847 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111199/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111199/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110847/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111200 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110848 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111200/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111200/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110848/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111201 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110849 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111201/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111201/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110849/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+Startpoint: mapped_111202 (rising edge-triggered flip-flop clocked by w0)
+Endpoint: mapped_110850 (rising edge-triggered flip-flop clocked by r0)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_111202/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_111202/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110850/D (DFFR_X1)
+             0.0987   data arrival time
+
+   5.8000    5.8000   max_delay
+  -0.0331    5.7669   library setup time
+             5.7669   data required time
+-------------------------------------------------------------
+             5.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.6682   slack (MET)
+
+
+=== SYNC RESOLUTION 0 INTO read STAGE 0 TO 1 ===
+Startpoint: mapped_110843 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110834 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110843/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110843/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110834/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110834/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110844 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110835 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110844/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110844/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110835/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110835/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110845 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110836 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110845/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110845/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110836/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110836/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110846 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110837 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110846/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110846/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110837/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110837/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110847 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110838 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110847/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110847/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110838/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110838/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110848 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110839 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110848/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110848/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110839/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110839/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110849 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110840 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110849/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110849/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110840/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110840/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110850 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110841 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110850/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110850/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110841/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110841/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+Startpoint: mapped_110851 (rising edge-triggered flip-flop clocked by r0)
+Endpoint: mapped_110842 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r0 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_110851/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110851/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_110842/D (DFFR_X1)
+             0.0987   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_110842/CK (DFFR_X1)
+  -0.0331    5.8669   library setup time
+             5.8669   data required time
+-------------------------------------------------------------
+             5.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             5.7682   slack (MET)
+
+
+=== SAME CLOCK w1 (max and min) ===
+Startpoint: mapped_109768 (rising edge-triggered flip-flop clocked by w1')
+Endpoint: mapped_109715 (removal check against rising-edge clock w1)
+Path Group: **async_default**
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   7.0000    7.0000   clock w1' (rise edge)
+   0.0000    7.0000   clock network delay (ideal)
+   0.0000    7.0000 ^ mapped_109768/CK (DFFR_X1)
+   0.1525    7.1525 ^ mapped_109768/Q (DFFR_X1)
+   0.0720    7.2245 ^ reset_tree_w1_0/Z (BUF_X2)
+   0.0000    7.2245 ^ mapped_109715/RN (DFFR_X1)
+             7.2245   data arrival time
+
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109715/CK (DFFR_X1)
+   0.2388    0.2588   library removal time
+             0.2588   data required time
+-------------------------------------------------------------
+             0.2588   data required time
+            -7.2245   data arrival time
+-------------------------------------------------------------
+             6.9657   slack (MET)
+
+
+Startpoint: mapped_109724 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109715 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109724/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_109724/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_109715/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109715/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_109768 (rising edge-triggered flip-flop clocked by w1')
+Endpoint: mapped_109715 (recovery check against rising-edge clock w1)
+Path Group: **async_default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   7.0000    7.0000   clock w1' (rise edge)
+   0.0000    7.0000   clock network delay (ideal)
+   0.0000    7.0000 ^ mapped_109768/CK (DFFR_X1)
+   0.1525    7.1525 ^ mapped_109768/Q (DFFR_X1)
+   0.0720    7.2245 ^ reset_tree_w1_0/Z (BUF_X2)
+   0.0000    7.2245 ^ mapped_109715/RN (DFFR_X1)
+             7.2245   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109715/CK (DFFR_X1)
+   0.0500   13.9500   library recovery time
+            13.9500   data required time
+-------------------------------------------------------------
+            13.9500   data required time
+            -7.2245   data arrival time
+-------------------------------------------------------------
+             6.7255   slack (MET)
+
+
+Startpoint: mapped_109768 (rising edge-triggered flip-flop clocked by w1')
+Endpoint: mapped_109802 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   7.0000    7.0000   clock w1' (rise edge)
+   0.0000    7.0000   clock network delay (ideal)
+   0.0000    7.0000 ^ mapped_109768/CK (DFFR_X1)
+   0.1525    7.1525 ^ mapped_109768/Q (DFFR_X1)
+   0.0677    7.2202 ^ mapped_62424/ZN (AND3_X1)
+   0.0730    7.2932 ^ mapped_88961/ZN (AND4_X1)
+   0.0413    7.3345 ^ mapped_88964/ZN (AND2_X1)
+   0.0461    7.3806 ^ mapped_88966/ZN (AND2_X1)
+   0.0315    7.4121 v mapped_88970/ZN (NAND3_X1)
+   0.0445    7.4566 ^ mapped_88973/ZN (NOR2_X1)
+   0.0478    7.5045 ^ mapped_88975/ZN (AND2_X1)
+   0.0582    7.5627 ^ mapped_88978/ZN (AND3_X1)
+   0.0461    7.6087 ^ mapped_88981/ZN (AND2_X1)
+   0.0657    7.6744 ^ mapped_88984/ZN (AND3_X1)
+   0.0265    7.7009 v mapped_88989/ZN (NAND3_X1)
+   0.0409    7.7418 v mapped_88990/ZN (XNOR2_X1)
+   0.0000    7.7418 v mapped_109802/D (DFFR_X1)
+             7.7418   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109802/CK (DFFR_X1)
+  -0.0408   13.8592   library setup time
+            13.8592   data required time
+-------------------------------------------------------------
+            13.8592   data required time
+            -7.7418   data arrival time
+-------------------------------------------------------------
+             6.1174   slack (MET)
+
+
+=== SAME CLOCK r1 (max and min) ===
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109697 (removal check against rising-edge clock r1)
+Path Group: **async_default**
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0739    2.2586 ^ reset_tree_r1_0/Z (BUF_X2)
+   0.0000    2.2587 ^ mapped_109697/RN (DFFR_X1)
+             2.2587   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109697/CK (DFFR_X1)
+   0.2389    0.2589   library removal time
+             0.2589   data required time
+-------------------------------------------------------------
+             0.2589   data required time
+            -2.2587   data arrival time
+-------------------------------------------------------------
+             1.9997   slack (MET)
+
+
+Startpoint: mapped_109706 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109697 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109706/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_109706/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_109697/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109697/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109697 (recovery check against rising-edge clock r1)
+Path Group: **async_default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0739    2.2586 ^ reset_tree_r1_0/Z (BUF_X2)
+   0.0000    2.2587 ^ mapped_109697/RN (DFFR_X1)
+             2.2587   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109697/CK (DFFR_X1)
+   0.0500    3.9500   library recovery time
+             3.9500   data required time
+-------------------------------------------------------------
+             3.9500   data required time
+            -2.2587   data arrival time
+-------------------------------------------------------------
+             1.6913   slack (MET)
+
+
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109918 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0264    2.2110 v mapped_62222/ZN (NAND2_X1)
+   0.0398    2.2508 ^ mapped_62223/ZN (INV_X1)
+   0.0156    2.2664 v mapped_62417/ZN (NAND2_X1)
+   0.0734    2.3398 v mapped_62418/ZN (OR2_X1)
+   0.0382    2.3780 ^ mapped_89140/ZN (NOR2_X1)
+   0.0795    2.4575 ^ mapped_89190/ZN (AND4_X1)
+   0.0598    2.5173 ^ mapped_89194/ZN (AND3_X1)
+   0.0408    2.5581 ^ mapped_89197/ZN (AND2_X1)
+   0.0443    2.6025 ^ mapped_89199/ZN (AND2_X1)
+   0.0657    2.6681 ^ mapped_89202/ZN (AND3_X1)
+   0.0326    2.7007 v mapped_89207/ZN (NAND3_X1)
+   0.0587    2.7594 ^ mapped_89210/ZN (NOR2_X1)
+   0.0349    2.7943 v mapped_89214/ZN (NAND3_X1)
+   0.0480    2.8423 ^ mapped_89217/ZN (NOR2_X1)
+   0.0201    2.8625 v mapped_89219/ZN (NAND2_X1)
+   0.0386    2.9011 v mapped_89220/ZN (XNOR2_X1)
+   0.0000    2.9011 v mapped_109918/D (DFFR_X1)
+             2.9011   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109918/CK (DFFR_X1)
+  -0.0408    3.8592   library setup time
+             3.8592   data required time
+-------------------------------------------------------------
+             3.8592   data required time
+            -2.9011   data arrival time
+-------------------------------------------------------------
+             0.9581   slack (MET)
+
+
+=== READ PORT 1 FROM READ DOMAIN ===
+Startpoint: mapped_109803 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: r_data[32] (output port clocked by r1)
+Path Group: r1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109803/CK (DFFR_X1)
+   0.0882    0.0882 v mapped_109803/Q (DFFR_X1)
+   0.0150    0.1031 ^ mapped_62569/ZN (NAND2_X1)
+   0.0196    0.1227 v mapped_63407/ZN (OAI21_X1)
+   0.0000    0.1227 v r_data[32] (out)
+             0.1227   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+   0.0000    0.0200   output external delay
+             0.0200   data required time
+-------------------------------------------------------------
+             0.0200   data required time
+            -0.1227   data arrival time
+-------------------------------------------------------------
+             0.1027   slack (MET)
+
+
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: r_data[32] (output port clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0264    2.2110 v mapped_62222/ZN (NAND2_X1)
+   0.0701    2.2811 v mapped_62567/Z (CLKBUF_X1)
+   0.0916    2.3727 v mapped_63406/Z (CLKBUF_X1)
+   0.0650    2.4377 ^ mapped_63407/ZN (OAI21_X1)
+   0.0000    2.4377 ^ r_data[32] (out)
+             2.4377   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+  -0.4000    3.5000   output external delay
+             3.5000   data required time
+-------------------------------------------------------------
+             3.5000   data required time
+            -2.4377   data arrival time
+-------------------------------------------------------------
+             1.0623   slack (MET)
+
+
+=== READ POINTER 1 TO READ PORT ===
+Startpoint: mapped_109878 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: r_data[32] (output port clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109878/CK (DFFR_X1)
+   0.0983    0.0983 ^ mapped_109878/Q (DFFR_X1)
+   0.0530    0.1513 ^ mapped_62582/Z (BUF_X1)
+   0.0598    0.2110 ^ mapped_62583/Z (BUF_X1)
+   0.0598    0.2708 ^ mapped_62949/Z (BUF_X1)
+   0.0825    0.3533 ^ mapped_63278/Z (BUF_X1)
+   0.0455    0.3988 ^ mapped_63279/Z (MUX2_X1)
+   0.0154    0.4142 v mapped_63280/ZN (AOI21_X1)
+   0.0831    0.4974 ^ mapped_63290/ZN (AOI221_X1)
+   0.0114    0.5087 v mapped_63310/ZN (NOR2_X1)
+   0.0319    0.5406 ^ mapped_63312/ZN (OAI211_X1)
+   0.0209    0.5615 v mapped_63401/ZN (OAI21_X1)
+   0.0596    0.6211 v mapped_63403/Z (MUX2_X1)
+   0.0636    0.6847 v mapped_63405/Z (MUX2_X1)
+   0.0464    0.7310 ^ mapped_63407/ZN (OAI21_X1)
+   0.0000    0.7310 ^ r_data[32] (out)
+             0.7310   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+  -0.4000    3.5000   output external delay
+             3.5000   data required time
+-------------------------------------------------------------
+             3.5000   data required time
+            -0.7310   data arrival time
+-------------------------------------------------------------
+             2.7690   slack (MET)
+
+
+=== BUNDLED RAM 1 WRITE CLOCK TO READ PORT ===
+Startpoint: mapped_114791 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: r_data[36] (output port)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_114791/CK (DFF_X1)
+   0.0872    0.0872 ^ mapped_114791/Q (DFF_X1)
+   0.0372    0.1244 ^ mapped_64763/Z (MUX2_X1)
+   0.0154    0.1398 v mapped_64764/ZN (AOI21_X1)
+   0.0820    0.2218 ^ mapped_64769/ZN (AOI221_X1)
+   0.0247    0.2465 v mapped_64770/ZN (OAI21_X1)
+   0.0273    0.2737 ^ mapped_64792/ZN (OAI211_X1)
+   0.0209    0.2946 v mapped_64838/ZN (OAI21_X1)
+   0.0596    0.3541 v mapped_64839/Z (MUX2_X1)
+   0.0636    0.4177 v mapped_64840/Z (MUX2_X1)
+   0.0464    0.4641 ^ mapped_64841/ZN (OAI21_X1)
+   0.0000    0.4641 ^ r_data[36] (out)
+             0.4641   data arrival time
+
+   7.6000    7.6000   max_delay
+  -0.4000    7.2000   output external delay
+             7.2000   data required time
+-------------------------------------------------------------
+             7.2000   data required time
+            -0.4641   data arrival time
+-------------------------------------------------------------
+             6.7359   slack (MET)
+
+
+=== BUNDLED RAM 1 WRITE CLOCK TO LAST-READ DFF ===
+Startpoint: mapped_114791 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109807 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_114791/CK (DFF_X1)
+   0.0872    0.0872 ^ mapped_114791/Q (DFF_X1)
+   0.0372    0.1244 ^ mapped_64763/Z (MUX2_X1)
+   0.0154    0.1398 v mapped_64764/ZN (AOI21_X1)
+   0.0820    0.2218 ^ mapped_64769/ZN (AOI221_X1)
+   0.0247    0.2465 v mapped_64770/ZN (OAI21_X1)
+   0.0273    0.2737 ^ mapped_64792/ZN (OAI211_X1)
+   0.0209    0.2946 v mapped_64838/ZN (OAI21_X1)
+   0.0596    0.3541 v mapped_64839/Z (MUX2_X1)
+   0.0636    0.4177 v mapped_64840/Z (MUX2_X1)
+   0.0265    0.4442 ^ mapped_89003/ZN (OAI21_X1)
+   0.0000    0.4442 ^ mapped_109807/D (DFFR_X1)
+             0.4442   data arrival time
+
+   7.6000    7.6000   max_delay
+  -0.0363    7.5637   library setup time
+             7.5637   data required time
+-------------------------------------------------------------
+             7.5637   data required time
+            -0.4442   data arrival time
+-------------------------------------------------------------
+             7.1195   slack (MET)
+
+
+=== GRAY 1 INTO write ===
+Startpoint: mapped_109886 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109732 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109886/CK (DFFR_X1)
+   0.1119    0.1119 ^ mapped_109886/Q (DFFR_X1)
+   0.0000    0.1119 ^ mapped_109732/D (DFFR_X1)
+             0.1119   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0361    3.7639   library setup time
+             3.7639   data required time
+-------------------------------------------------------------
+             3.7639   data required time
+            -0.1119   data arrival time
+-------------------------------------------------------------
+             3.6520   slack (MET)
+
+
+Startpoint: mapped_109870 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109724 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109870/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109870/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109724/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109871 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109725 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109871/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109871/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109725/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109872 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109726 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109872/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109872/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109726/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109873 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109727 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109873/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109873/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109727/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109874 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109728 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109874/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109874/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109728/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109875 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109729 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109875/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109875/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109729/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109876 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109730 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109876/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109876/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109730/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_109877 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109731 (rising edge-triggered flip-flop clocked by w1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_109877/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109877/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109731/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+=== SYNC RESOLUTION 1 INTO write STAGE 0 TO 1 ===
+Startpoint: mapped_109724 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109715 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109724/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109724/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109715/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109715/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109725 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109716 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109725/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109725/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109716/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109716/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109726 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109717 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109726/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109726/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109717/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109717/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109727 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109718 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109727/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109727/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109718/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109718/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109728 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109719 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109728/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109728/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109719/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109719/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109729 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109720 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109729/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109729/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109720/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109720/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109730 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109721 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109730/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109730/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109721/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109721/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109731 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109722 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109731/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109731/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109722/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109722/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+Startpoint: mapped_109732 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109723 (rising edge-triggered flip-flop clocked by w1)
+Path Group: w1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock w1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109732/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109732/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109723/D (DFFR_X1)
+             0.0987   data arrival time
+
+  14.0000   14.0000   clock w1 (rise edge)
+   0.0000   14.0000   clock network delay (ideal)
+  -0.1000   13.9000   clock uncertainty
+   0.0000   13.9000   clock reconvergence pessimism
+            13.9000 ^ mapped_109723/CK (DFFR_X1)
+  -0.0331   13.8669   library setup time
+            13.8669   data required time
+-------------------------------------------------------------
+            13.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+            13.7682   slack (MET)
+
+
+=== GRAY 1 INTO read ===
+Startpoint: mapped_110057 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109714 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110057/CK (DFFR_X1)
+   0.1119    0.1119 ^ mapped_110057/Q (DFFR_X1)
+   0.0000    0.1119 ^ mapped_109714/D (DFFR_X1)
+             0.1119   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0361    3.7639   library setup time
+             3.7639   data required time
+-------------------------------------------------------------
+             3.7639   data required time
+            -0.1119   data arrival time
+-------------------------------------------------------------
+             3.6520   slack (MET)
+
+
+Startpoint: mapped_110058 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109706 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110058/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110058/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109706/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110059 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109707 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110059/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110059/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109707/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110060 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109708 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110060/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110060/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109708/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110061 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109709 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110061/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110061/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109709/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110062 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109710 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110062/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110062/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109710/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110063 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109711 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110063/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110063/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109711/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110064 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109712 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110064/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110064/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109712/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+Startpoint: mapped_110065 (rising edge-triggered flip-flop clocked by w1)
+Endpoint: mapped_109713 (rising edge-triggered flip-flop clocked by r1)
+Path Group: **default**
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 ^ mapped_110065/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_110065/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109713/D (DFFR_X1)
+             0.0987   data arrival time
+
+   3.8000    3.8000   max_delay
+  -0.0331    3.7669   library setup time
+             3.7669   data required time
+-------------------------------------------------------------
+             3.7669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.6682   slack (MET)
+
+
+=== SYNC RESOLUTION 1 INTO read STAGE 0 TO 1 ===
+Startpoint: mapped_109706 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109697 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109706/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109706/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109697/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109697/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109707 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109698 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109707/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109707/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109698/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109698/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109708 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109699 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109708/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109708/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109699/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109699/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109709 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109700 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109709/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109709/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109700/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109700/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109710 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109701 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109710/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109710/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109701/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109701/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109711 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109702 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109711/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109711/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109702/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109702/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109712 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109703 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109712/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109712/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109703/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109703/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109713 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109704 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109713/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109713/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109704/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109704/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+Startpoint: mapped_109714 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109705 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109714/CK (DFFR_X1)
+   0.0987    0.0987 ^ mapped_109714/Q (DFFR_X1)
+   0.0000    0.0987 ^ mapped_109705/D (DFFR_X1)
+             0.0987   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109705/CK (DFFR_X1)
+  -0.0331    3.8669   library setup time
+             3.8669   data required time
+-------------------------------------------------------------
+             3.8669   data required time
+            -0.0987   data arrival time
+-------------------------------------------------------------
+             3.7682   slack (MET)
+
+
+=== TOP SETUP ===
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109918 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0264    2.2110 v mapped_62222/ZN (NAND2_X1)
+   0.0398    2.2508 ^ mapped_62223/ZN (INV_X1)
+   0.0156    2.2664 v mapped_62417/ZN (NAND2_X1)
+   0.0734    2.3398 v mapped_62418/ZN (OR2_X1)
+   0.0382    2.3780 ^ mapped_89140/ZN (NOR2_X1)
+   0.0795    2.4575 ^ mapped_89190/ZN (AND4_X1)
+   0.0598    2.5173 ^ mapped_89194/ZN (AND3_X1)
+   0.0408    2.5581 ^ mapped_89197/ZN (AND2_X1)
+   0.0443    2.6025 ^ mapped_89199/ZN (AND2_X1)
+   0.0657    2.6681 ^ mapped_89202/ZN (AND3_X1)
+   0.0326    2.7007 v mapped_89207/ZN (NAND3_X1)
+   0.0587    2.7594 ^ mapped_89210/ZN (NOR2_X1)
+   0.0349    2.7943 v mapped_89214/ZN (NAND3_X1)
+   0.0480    2.8423 ^ mapped_89217/ZN (NOR2_X1)
+   0.0201    2.8625 v mapped_89219/ZN (NAND2_X1)
+   0.0386    2.9011 v mapped_89220/ZN (XNOR2_X1)
+   0.0000    2.9011 v mapped_109918/D (DFFR_X1)
+             2.9011   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109918/CK (DFFR_X1)
+  -0.0408    3.8592   library setup time
+             3.8592   data required time
+-------------------------------------------------------------
+             3.8592   data required time
+            -2.9011   data arrival time
+-------------------------------------------------------------
+             0.9581   slack (MET)
+
+
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109982 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0264    2.2110 v mapped_62222/ZN (NAND2_X1)
+   0.0398    2.2508 ^ mapped_62223/ZN (INV_X1)
+   0.0756    2.3264 v mapped_62224/ZN (NAND3_X1)
+   0.1130    2.4394 ^ mapped_89351/ZN (NOR4_X1)
+   0.0576    2.4970 ^ mapped_89354/ZN (AND2_X1)
+   0.0583    2.5553 ^ mapped_89357/ZN (AND3_X1)
+   0.0408    2.5961 ^ mapped_89360/ZN (AND2_X1)
+   0.0443    2.6404 ^ mapped_89362/ZN (AND2_X1)
+   0.0582    2.6986 ^ mapped_89365/ZN (AND3_X1)
+   0.0461    2.7447 ^ mapped_89368/ZN (AND2_X1)
+   0.0711    2.8157 ^ mapped_89371/ZN (AND3_X1)
+   0.0371    2.8528 v mapped_89378/ZN (NAND4_X1)
+   0.0437    2.8965 v mapped_89379/ZN (XNOR2_X1)
+   0.0000    2.8965 v mapped_109982/D (DFFR_X1)
+             2.8965   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109982/CK (DFFR_X1)
+  -0.0409    3.8591   library setup time
+             3.8591   data required time
+-------------------------------------------------------------
+             3.8591   data required time
+            -2.8965   data arrival time
+-------------------------------------------------------------
+             0.9626   slack (MET)
+
+
+Startpoint: mapped_109733 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_109869 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_109733/CK (DFFR_X1)
+   0.1847    2.1847 ^ mapped_109733/Q (DFFR_X1)
+   0.0264    2.2110 v mapped_62222/ZN (NAND2_X1)
+   0.0398    2.2508 ^ mapped_62223/ZN (INV_X1)
+   0.0156    2.2664 v mapped_62417/ZN (NAND2_X1)
+   0.0734    2.3398 v mapped_62418/ZN (OR2_X1)
+   0.0987    2.4385 ^ mapped_89111/ZN (NOR4_X1)
+   0.0576    2.4961 ^ mapped_89114/ZN (AND2_X1)
+   0.0583    2.5545 ^ mapped_89117/ZN (AND3_X1)
+   0.0408    2.5952 ^ mapped_89120/ZN (AND2_X1)
+   0.0443    2.6396 ^ mapped_89122/ZN (AND2_X1)
+   0.0582    2.6978 ^ mapped_89125/ZN (AND3_X1)
+   0.0461    2.7438 ^ mapped_89128/ZN (AND2_X1)
+   0.0711    2.8149 ^ mapped_89131/ZN (AND3_X1)
+   0.0371    2.8520 v mapped_89138/ZN (NAND4_X1)
+   0.0437    2.8957 v mapped_89139/ZN (XNOR2_X1)
+   0.0000    2.8957 v mapped_109869/D (DFFR_X1)
+             2.8957   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_109869/CK (DFFR_X1)
+  -0.0409    3.8591   library setup time
+             3.8591   data required time
+-------------------------------------------------------------
+             3.8591   data required time
+            -2.8957   data arrival time
+-------------------------------------------------------------
+             0.9634   slack (MET)
+
+
+=== TOP HOLD ===
+Startpoint: mapped_109706 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109697 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109706/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_109706/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_109697/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109697/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_109707 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109698 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109707/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_109707/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_109698/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109698/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+Startpoint: mapped_109708 (rising edge-triggered flip-flop clocked by r1)
+Endpoint: mapped_109699 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ mapped_109708/CK (DFFR_X1)
+   0.0837    0.0837 v mapped_109708/Q (DFFR_X1)
+   0.0000    0.0837 v mapped_109699/D (DFFR_X1)
+             0.0837   data arrival time
+
+   0.0000    0.0000   clock r1 (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0200    0.0200   clock uncertainty
+   0.0000    0.0200   clock reconvergence pessimism
+             0.0200 ^ mapped_109699/CK (DFFR_X1)
+   0.0027    0.0227   library hold time
+             0.0227   data required time
+-------------------------------------------------------------
+             0.0227   data required time
+            -0.0837   data arrival time
+-------------------------------------------------------------
+             0.0610   slack (MET)
+
+
+=== POWER MODEL input transition density 0.10 / duty 0.50 ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           1.377201e-02 2.517560e-04 1.348924e-03 1.537269e-02  68.6%
+Combinational        4.617342e-03 1.078924e-03 1.363691e-03 7.059956e-03  31.5%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.838334e-02 1.330471e-03 2.711622e-03 2.242543e-02 100.0%
+                            82.0%         5.9%        12.1%
+=== POWER MODEL input transition density 0.30 / duty 0.50 ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           1.377450e-02 2.517560e-04 1.348924e-03 1.537518e-02  67.3%
+Combinational        4.767656e-03 1.350281e-03 1.363691e-03 7.481628e-03  32.7%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.854187e-02 1.602086e-03 2.711622e-03 2.285558e-02 100.0%
+                            81.1%         7.0%        11.9%
+STA_DONE

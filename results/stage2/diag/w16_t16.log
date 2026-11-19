@@ -1,0 +1,25 @@
+$ vvp results/stage2/diag/w16_t16.vvp +wave=results/stage2/diag/w16_t16.vcd
+VCD info: dumpfile results/stage2/diag/w16_t16.vcd opened for output.
+VECTOR ch=0 len=0 max=0 seen=0 events=0 cycles=0 first_reads=0 first_level=0
+D1 PASS
+VECTOR ch=0 len=0 max=4 seen=0 events=16 cycles=64 first_reads=0 first_level=0
+D2 PASS
+VECTOR ch=0 len=64 max=64 seen=1 events=1 cycles=64 first_reads=3 first_level=37
+D3 PASS
+VECTOR ch=0 len=15 max=15 seen=0 events=1 cycles=15 first_reads=0 first_level=0
+VECTOR ch=0 len=16 max=16 seen=1 events=1 cycles=16 first_reads=0 first_level=8
+VECTOR ch=0 len=17 max=17 seen=1 events=1 cycles=17 first_reads=0 first_level=8
+D4 PASS
+VECTOR ch=0 len=29 max=29 seen=1 events=2 cycles=46 first_reads=0 first_level=8
+D5 PASS
+VECTOR ch=0 len=0 max=0 seen=0 events=0 cycles=0 first_reads=0 first_level=0
+D6 PASS
+VECTOR ch=0 len=700 max=700 seen=1 events=1 cycles=700 first_reads=0 first_level=11
+D7 PASS
+VECTOR ch=0 len=0 max=32 seen=1 events=1 cycles=32 first_reads=0 first_level=64
+VECTOR ch=1 len=0 max=4 seen=0 events=1 cycles=4 first_reads=0 first_level=0
+VECTOR ch=0 len=0 max=32 seen=1 events=2 cycles=35 first_reads=0 first_level=64
+VECTOR ch=1 len=0 max=40 seen=1 events=2 cycles=44 first_reads=2 first_level=62
+D8 PASS
+DIAG_PASS checks_A=1772 checks_B=2663
+tb/tb_diag.sv:120: $finish called at 10958002 (1ps)

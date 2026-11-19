@@ -1,0 +1,36 @@
+{
+  "git_commit": "ae44f4f5f7fb89702cdf9b787010c7ba78ecc0a4",
+  "baseline_sha256": {},
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "sources_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "a875afd23497a76eb3b320d3fde4671ddfc3179cc74bed6e59f738b788a5a6ad",
+    "rtl/fifo_bp_diag.v": "11a93b120c9f2b525c5171fa0095d31869e051b6a0b003f0e755dceafd808996",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5",
+    "tb/tb_diag.sv": "39dfb3428c949282ecbb9dfc526a2e5902e54ed727078db21ccccc7119985732",
+    "tb/diag_check.sv": "8d853fb20387049e912b74a8c6419e5354610162ac8990992309e00f1db291b5"
+  },
+  "cases": {
+    "w16_t16": [
+      "D1 PASS",
+      "D2 PASS",
+      "D3 PASS",
+      "D4 PASS",
+      "D5 PASS",
+      "D6 PASS",
+      "D7 PASS",
+      "D8 PASS"
+    ],
+    "w4_t1": [
+      "D9 PASS"
+    ],
+    "w4_t15": [
+      "D9 PASS"
+    ],
+    "w4_t0": "EXPECTED_ELABORATION_FAIL",
+    "w4_t16": "EXPECTED_ELABORATION_FAIL"
+  },
+  "negative": "EXPECTED_FAIL: EARLY_THRESHOLD"
+}

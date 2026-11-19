@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synthesize default and three-stage FIFO variants, with optional Liberty mapping and STA."""
 import argparse
+from provenance import revision
 import collections
 import hashlib
 import json
@@ -154,7 +155,7 @@ def main():
     (args.out / "summary.json").unlink(missing_ok=True)
     rtl = sorted(Path("rtl").glob("*.v"))
     tool = subprocess.check_output(["yosys", "-V"], text=True).strip()
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    commit = revision()
     results = {"git_commit": commit, "yosys": tool,
                "rtl_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in rtl},
                "sta_status": "NOT RUN", "configurations": {}}

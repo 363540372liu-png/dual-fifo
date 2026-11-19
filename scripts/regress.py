@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile the checked-out sources, run the acceptance matrix and record provenance."""
 import argparse
+from provenance import revision
 import gzip
 import hashlib
 import json
@@ -85,7 +86,7 @@ def main():
     run(["iverilog", "-g2001", "-Wall", "-s", "dual_async_fifo", "-t", "null", *RTL],
         out / "rtl_compile.log")
     metadata = {
-        "git_commit": version(["git", "rev-parse", "HEAD"]),
+        "git_commit": revision(),
         "iverilog": version(["iverilog", "-V"]),
         "vvp": version(["vvp", "-V"]),
         "sources_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()

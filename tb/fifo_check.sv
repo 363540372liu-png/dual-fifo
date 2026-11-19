@@ -362,6 +362,16 @@ module fifo_check #(
         level_is(0);
     endtask
 
+    // Registered flags may follow genuine threshold crossings on successive edges.
+    // Between active edges they must remain stable, including remote clock updates.
+    time af_edge, ae_edge;
+    always @(posedge wclk) af_edge = $time;
+    always @(posedge rclk) ae_edge = $time;
+    always @(w_af) if (arst_n && w_active && $time != af_edge)
+        $fatal(1, "FAIL inter-edge almost full ch=%0d", CH);
+    always @(r_ae) if (arst_n && r_active && $time != ae_edge)
+        $fatal(1, "FAIL inter-edge almost empty ch=%0d", CH);
+
     task automatic thresholds;
         integer level, step;
         // Repeat both directions near both thresholds. Level signals have time to settle.

@@ -1,0 +1,24 @@
+{
+  "window_ps": [
+    14789016,
+    100356016
+  ],
+  "channels": [
+    {
+      "short_segments": 134,
+      "long_segments": 39,
+      "longest": 117,
+      "low_water_stall_edges": 56,
+      "high_water_stall_edges": 1435,
+      "simultaneous_stall_edges": 1718
+    },
+    {
+      "short_segments": 173,
+      "long_segments": 88,
+      "longest": 132,
+      "low_water_stall_edges": 228,
+      "high_water_stall_edges": 492,
+      "simultaneous_stall_edges": 2576
+    }
+  ]
+}

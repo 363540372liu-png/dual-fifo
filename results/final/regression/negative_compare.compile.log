@@ -1,0 +1,1 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -o results/final/regression/negative_compare.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v results/final/regression/negative_checker.sv tb/tb_dual_fifo.sv

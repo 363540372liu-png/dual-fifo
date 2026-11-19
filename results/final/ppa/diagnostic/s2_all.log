@@ -1,0 +1,88 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+RESET_ENDPOINT clk=r0 source=1 pin=mapped_113133/D net=channel[0].fifo.r_reset.release_pipe next=mapped_113134/D
+RESET_ENDPOINT clk=w0 source=1 pin=mapped_113168/D net=channel[0].fifo.w_reset.release_pipe next=mapped_113169/D
+CDC endpoints ch=0 Gray launch/capture=9x2 sync_stages=2 saved_read_bits=32
+RESET_ENDPOINT clk=r1 source=1 pin=mapped_111698/D net=channel[1].fifo.r_reset.release_pipe next=mapped_111699/D
+RESET_ENDPOINT clk=w1 source=1 pin=mapped_111733/D net=channel[1].fifo.w_reset.release_pipe next=mapped_111734/D
+CDC endpoints ch=1 Gray launch/capture=9x2 sync_stages=2 saved_read_bits=32
+=== ALL DATA TO DIAG r0 ===
+Startpoint: mapped_113132 (rising edge-triggered flip-flop clocked by r0')
+Endpoint: mapped_112140 (rising edge-triggered flip-flop clocked by r0)
+Path Group: r0
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   3.0000    3.0000   clock r0' (rise edge)
+   0.0000    3.0000   clock network delay (ideal)
+   0.0000    3.0000 ^ mapped_113132/CK (DFFR_X1)
+   0.2101    3.2101 ^ mapped_113132/Q (DFFR_X1)
+   0.0270    3.2371 v mapped_62934/ZN (NAND2_X1)
+   0.0417    3.2788 ^ mapped_62935/ZN (INV_X1)
+   0.0156    3.2944 v mapped_62936/ZN (NAND2_X1)
+   0.0641    3.3585 v mapped_62937/ZN (OR2_X1)
+   0.0671    3.4256 ^ mapped_91626/ZN (AOI211_X1)
+   0.0605    3.4862 ^ mapped_91627/Z (BUF_X1)
+   0.0775    3.5637 ^ mapped_91631/Z (BUF_X1)
+   0.0621    3.6258 v mapped_91638/Z (MUX2_X1)
+   0.0000    3.6258 v mapped_112140/D (DFFR_X1)
+             3.6258   data arrival time
+
+   6.0000    6.0000   clock r0 (rise edge)
+   0.0000    6.0000   clock network delay (ideal)
+  -0.1000    5.9000   clock uncertainty
+   0.0000    5.9000   clock reconvergence pessimism
+             5.9000 ^ mapped_112140/CK (DFFR_X1)
+  -0.0409    5.8591   library setup time
+             5.8591   data required time
+-------------------------------------------------------------
+             5.8591   data required time
+            -3.6258   data arrival time
+-------------------------------------------------------------
+             2.2333   slack (MET)
+
+
+=== ALL DATA TO DIAG r1 ===
+Startpoint: mapped_111697 (rising edge-triggered flip-flop clocked by r1')
+Endpoint: mapped_110223 (rising edge-triggered flip-flop clocked by r1)
+Path Group: r1
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   2.0000    2.0000   clock r1' (rise edge)
+   0.0000    2.0000   clock network delay (ideal)
+   0.0000    2.0000 ^ mapped_111697/CK (DFFR_X1)
+   0.2101    2.2101 ^ mapped_111697/Q (DFFR_X1)
+   0.0270    2.2371 v mapped_62870/ZN (NAND2_X1)
+   0.0417    2.2788 ^ mapped_62871/ZN (INV_X1)
+   0.0156    2.2944 v mapped_62941/ZN (NAND2_X1)
+   0.0592    2.3536 v mapped_62942/ZN (OR2_X1)
+   0.0533    2.4070 v mapped_62943/Z (BUF_X1)
+   0.0740    2.4810 ^ mapped_89028/ZN (AOI211_X1)
+   0.0377    2.5187 v mapped_89069/ZN (OAI221_X1)
+   0.0489    2.5676 v mapped_89070/Z (BUF_X1)
+   0.0575    2.6251 v mapped_89074/Z (BUF_X1)
+   0.0524    2.6775 v mapped_89077/Z (MUX2_X1)
+   0.0000    2.6775 v mapped_110223/D (DFFR_X1)
+             2.6775   data arrival time
+
+   4.0000    4.0000   clock r1 (rise edge)
+   0.0000    4.0000   clock network delay (ideal)
+  -0.1000    3.9000   clock uncertainty
+   0.0000    3.9000   clock reconvergence pessimism
+             3.9000 ^ mapped_110223/CK (DFFR_X1)
+  -0.0409    3.8591   library setup time
+             3.8591   data required time
+-------------------------------------------------------------
+             3.8591   data required time
+            -2.6775   data arrival time
+-------------------------------------------------------------
+             1.1815   slack (MET)
+
+

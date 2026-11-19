@@ -1,0 +1,1 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -o results/final/d11-lockstep/negative.vvp rtl/async_fifo.v rtl/dual_async_fifo.v results/final/d11-lockstep/early_mutant.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv

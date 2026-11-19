@@ -1,0 +1,1578 @@
+{
+  "git_commit": "d303ba6d12d0ffe0cf3df529b4f6825a482412f6",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+  "sources_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "a875afd23497a76eb3b320d3fde4671ddfc3179cc74bed6e59f738b788a5a6ad",
+    "rtl/fifo_bp_diag.v": "11a93b120c9f2b525c5171fa0095d31869e051b6a0b003f0e755dceafd808996",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5",
+    "tb/fifo_check.sv": "61546a42bd222cc3b02ec472b5f2b5df7a7884aa560dc201023a5305a2c3584a",
+    "tb/tb_dual_fifo.sv": "dab8fc5d1b99cdc933307c7aabc467e84ebd0d35a671bf3a0a19dd93ec2377ea",
+    "tb/diag_check.sv": "8d853fb20387049e912b74a8c6419e5354610162ac8990992309e00f1db291b5",
+    "tb/base_compare.sv": "9a683d30a1f4966c22b158aaaad3c9aff0d40786df6b5197c3bedbfdecc2da3c",
+    "scripts/regress.py": "147bf6f16b60aa9381ae44307015146789d87c93976a2a4b4664518332dff924"
+  },
+  "baseline_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "9f5b2f70fb7044994f654667fdc7241fdf4745c3285189eb7d938f73c0b64c81",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5"
+  },
+  "cases": {
+    "nominal_coincident": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 17,
+          "stages": 2,
+          "profile": 0,
+          "phase": 0,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 0,
+          "ar_phase": 0,
+          "bw_phase": 0,
+          "br_phase": 1000,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3835,
+          "r_req": 6353,
+          "writes": 2441,
+          "reads": 2202,
+          "ovf": 1394,
+          "unf": 2026,
+          "bp_cycles": 2125,
+          "overlap": 994,
+          "inv_start": 0,
+          "inv_end": 239
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3835,
+          "r_req": 11804,
+          "writes": 2631,
+          "reads": 2375,
+          "ovf": 1204,
+          "unf": 4975,
+          "bp_cycles": 4454,
+          "overlap": 669,
+          "inv_start": 0,
+          "inv_end": 256
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1401,
+          "r_req": 112,
+          "writes": 368,
+          "reads": 112
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 173,
+          "r_req": 5091,
+          "writes": 173,
+          "reads": 173
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 178,
+          "r_req": 2441,
+          "writes": 176,
+          "reads": 432
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1363,
+          "r_req": 1480,
+          "writes": 1363,
+          "reads": 1342
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1337,
+          "r_req": 1392,
+          "writes": 1337,
+          "reads": 1283
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 919,
+          "r_req": 2408,
+          "writes": 560,
+          "reads": 375
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 911,
+          "r_req": 5086,
+          "writes": 911,
+          "reads": 714
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1388,
+          "r_req": 147,
+          "writes": 184,
+          "reads": 146
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2401,
+          "reads": 2400,
+          "inv_start": 2,
+          "inv_end": 3,
+          "latency_ps": 14000
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 10000
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 6296,
+          "ties_b": 6746,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18855,
+          "read_checks": 31429
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13467,
+          "read_checks": 47145
+        }
+      ]
+    },
+    "nominal_near": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 101,
+          "stages": 2,
+          "profile": 0,
+          "phase": 1,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 0,
+          "ar_phase": 1,
+          "bw_phase": 0,
+          "br_phase": 1001,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3862,
+          "r_req": 6321,
+          "writes": 2559,
+          "reads": 2314,
+          "ovf": 1303,
+          "unf": 1987,
+          "bp_cycles": 2020,
+          "overlap": 1051,
+          "inv_start": 0,
+          "inv_end": 245
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3811,
+          "r_req": 11730,
+          "writes": 2745,
+          "reads": 2490,
+          "ovf": 1066,
+          "unf": 4964,
+          "bp_cycles": 4276,
+          "overlap": 664,
+          "inv_start": 0,
+          "inv_end": 255
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1397,
+          "r_req": 129,
+          "writes": 384,
+          "reads": 129
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 171,
+          "r_req": 5090,
+          "writes": 171,
+          "reads": 170
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 189,
+          "r_req": 2420,
+          "writes": 189,
+          "reads": 444
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1339,
+          "r_req": 1449,
+          "writes": 1339,
+          "reads": 1324
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1356,
+          "r_req": 1403,
+          "writes": 1356,
+          "reads": 1311
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 920,
+          "r_req": 2369,
+          "writes": 630,
+          "reads": 430
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 916,
+          "r_req": 5032,
+          "writes": 916,
+          "reads": 838
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1385,
+          "r_req": 159,
+          "writes": 319,
+          "reads": 158
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2401,
+          "reads": 2400,
+          "inv_start": 1,
+          "inv_end": 2,
+          "latency_ps": 14001
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 10001
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 0,
+          "ties_b": 0,
+          "near_a": 6301,
+          "near_b": 6751
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18869,
+          "read_checks": 31451
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13477,
+          "read_checks": 47179
+        }
+      ]
+    },
+    "nominal_offset": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 2027,
+          "stages": 2,
+          "profile": 0,
+          "phase": 2,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 137,
+          "ar_phase": 863,
+          "bw_phase": 907,
+          "br_phase": 2823,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3871,
+          "r_req": 6397,
+          "writes": 2469,
+          "reads": 2213,
+          "ovf": 1402,
+          "unf": 1974,
+          "bp_cycles": 2210,
+          "overlap": 1029,
+          "inv_start": 0,
+          "inv_end": 256
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3833,
+          "r_req": 11758,
+          "writes": 2572,
+          "reads": 2317,
+          "ovf": 1261,
+          "unf": 4975,
+          "bp_cycles": 4466,
+          "overlap": 654,
+          "inv_start": 0,
+          "inv_end": 255
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1402,
+          "r_req": 121,
+          "writes": 377,
+          "reads": 121
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 184,
+          "r_req": 5094,
+          "writes": 184,
+          "reads": 184
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 207,
+          "r_req": 2420,
+          "writes": 206,
+          "reads": 462
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1330,
+          "r_req": 1436,
+          "writes": 1330,
+          "reads": 1324
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1341,
+          "r_req": 1439,
+          "writes": 1341,
+          "reads": 1321
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 921,
+          "r_req": 2417,
+          "writes": 545,
+          "reads": 309
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 920,
+          "r_req": 5063,
+          "writes": 873,
+          "reads": 645
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1399,
+          "r_req": 165,
+          "writes": 185,
+          "reads": 164
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 2,
+          "inv_end": 2,
+          "latency_ps": 14726
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2401,
+          "reads": 2401,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 10916
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 0,
+          "ties_b": 0,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18862,
+          "read_checks": 31441
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13472,
+          "read_checks": 47162
+        }
+      ]
+    },
+    "nominal_s3": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 17,
+          "stages": 3,
+          "profile": 0,
+          "phase": 0,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 0,
+          "ar_phase": 0,
+          "bw_phase": 0,
+          "br_phase": 1000,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3847,
+          "r_req": 6362,
+          "writes": 2390,
+          "reads": 2136,
+          "ovf": 1457,
+          "unf": 2030,
+          "bp_cycles": 2196,
+          "overlap": 973,
+          "inv_start": 0,
+          "inv_end": 254
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3846,
+          "r_req": 11809,
+          "writes": 2567,
+          "reads": 2312,
+          "ovf": 1279,
+          "unf": 4983,
+          "bp_cycles": 4514,
+          "overlap": 668,
+          "inv_start": 0,
+          "inv_end": 255
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1401,
+          "r_req": 115,
+          "writes": 370,
+          "reads": 115
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 172,
+          "r_req": 5092,
+          "writes": 172,
+          "reads": 172
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 177,
+          "r_req": 2442,
+          "writes": 177,
+          "reads": 431
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1363,
+          "r_req": 1489,
+          "writes": 1363,
+          "reads": 1343
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1337,
+          "r_req": 1397,
+          "writes": 1337,
+          "reads": 1286
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 932,
+          "r_req": 2408,
+          "writes": 506,
+          "reads": 304
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 923,
+          "r_req": 5081,
+          "writes": 851,
+          "reads": 650
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1388,
+          "r_req": 147,
+          "writes": 181,
+          "reads": 147
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 3,
+          "inv_end": 3,
+          "latency_ps": 20000
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2401,
+          "reads": 2400,
+          "inv_start": 1,
+          "inv_end": 2,
+          "latency_ps": 14000
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 6326,
+          "ties_b": 6778,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18942,
+          "read_checks": 31571
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13528,
+          "read_checks": 47358
+        }
+      ]
+    },
+    "extreme_s2": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 501,
+          "stages": 2,
+          "profile": 1,
+          "phase": 0,
+          "groups": 6000,
+          "aw": 2000,
+          "ar": 32000,
+          "bw": 32000,
+          "br": 2000,
+          "aw_phase": 0,
+          "ar_phase": 1000,
+          "bw_phase": 0,
+          "br_phase": 1000,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 192012000,
+          "w_req": 3820,
+          "r_req": 48191,
+          "writes": 2942,
+          "reads": 2687,
+          "ovf": 878,
+          "unf": 31963,
+          "bp_cycles": 13541,
+          "overlap": 405,
+          "inv_start": 0,
+          "inv_end": 255
+        },
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 192012000,
+          "w_req": 38687,
+          "r_req": 4450,
+          "writes": 2473,
+          "reads": 2222,
+          "ovf": 36214,
+          "unf": 933,
+          "bp_cycles": 1295,
+          "overlap": 1915,
+          "inv_start": 0,
+          "inv_end": 251
+        }
+      ],
+      "mode": [
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 200,
+          "r_req": 23286,
+          "writes": 200,
+          "reads": 200
+        },
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 22319,
+          "r_req": 136,
+          "writes": 392,
+          "reads": 136
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1333,
+          "r_req": 1662,
+          "writes": 1333,
+          "reads": 1332
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 252,
+          "r_req": 1437,
+          "writes": 251,
+          "reads": 507
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 908,
+          "r_req": 22997,
+          "writes": 908,
+          "reads": 909
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1487,
+          "r_req": 1436,
+          "writes": 1487,
+          "reads": 1345
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1379,
+          "r_req": 246,
+          "writes": 501,
+          "reads": 246
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 14629,
+          "r_req": 1441,
+          "writes": 343,
+          "reads": 234
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 1,
+          "elapsed_ps": 76804800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 0,
+          "inv_end": 0,
+          "latency_ps": 6000
+        },
+        {
+          "ch": 0,
+          "elapsed_ps": 76804800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 256,
+          "inv_end": 256,
+          "latency_ps": 78000
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 13884,
+          "ties_b": 13884,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 221805,
+          "read_checks": 13859
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13859,
+          "read_checks": 221804
+        }
+      ]
+    },
+    "extreme_s3": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 501,
+          "stages": 3,
+          "profile": 1,
+          "phase": 0,
+          "groups": 6000,
+          "aw": 2000,
+          "ar": 32000,
+          "bw": 32000,
+          "br": 2000,
+          "aw_phase": 0,
+          "ar_phase": 1000,
+          "bw_phase": 0,
+          "br_phase": 1000,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 192012000,
+          "w_req": 3831,
+          "r_req": 48187,
+          "writes": 2954,
+          "reads": 2699,
+          "ovf": 877,
+          "unf": 31844,
+          "bp_cycles": 13644,
+          "overlap": 424,
+          "inv_start": 0,
+          "inv_end": 255
+        },
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 192012000,
+          "w_req": 38716,
+          "r_req": 4450,
+          "writes": 2512,
+          "reads": 2256,
+          "ovf": 36204,
+          "unf": 932,
+          "bp_cycles": 1262,
+          "overlap": 2051,
+          "inv_start": 0,
+          "inv_end": 256
+        }
+      ],
+      "mode": [
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 200,
+          "r_req": 23287,
+          "writes": 200,
+          "reads": 200
+        },
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 22313,
+          "r_req": 137,
+          "writes": 393,
+          "reads": 137
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1334,
+          "r_req": 1660,
+          "writes": 1334,
+          "reads": 1333
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 254,
+          "r_req": 1436,
+          "writes": 253,
+          "reads": 508
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 920,
+          "r_req": 22995,
+          "writes": 920,
+          "reads": 921
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1482,
+          "r_req": 1437,
+          "writes": 1482,
+          "reads": 1347
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1377,
+          "r_req": 245,
+          "writes": 500,
+          "reads": 245
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 14667,
+          "r_req": 1440,
+          "writes": 384,
+          "reads": 264
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 1,
+          "elapsed_ps": 76804800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 0,
+          "inv_end": 0,
+          "latency_ps": 8000
+        },
+        {
+          "ch": 0,
+          "elapsed_ps": 76804800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 256,
+          "inv_end": 256,
+          "latency_ps": 110000
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 13964,
+          "ties_b": 13964,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 223037,
+          "read_checks": 13936
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13936,
+          "read_checks": 223036
+        }
+      ]
+    },
+    "stress_s3": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 737,
+          "stages": 3,
+          "profile": 0,
+          "phase": 2,
+          "groups": 30000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 137,
+          "ar_phase": 863,
+          "bw_phase": 907,
+          "br_phase": 2823,
+          "AF": 224,
+          "AE": 32
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 30000,
+          "elapsed_ps": 300060000,
+          "w_req": 19208,
+          "r_req": 31957,
+          "writes": 10602,
+          "reads": 10346,
+          "ovf": 8606,
+          "unf": 11080,
+          "bp_cycles": 10531,
+          "overlap": 5056,
+          "inv_start": 0,
+          "inv_end": 256
+        },
+        {
+          "ch": 1,
+          "groups": 30000,
+          "elapsed_ps": 420060000,
+          "w_req": 19206,
+          "r_req": 58727,
+          "writes": 12688,
+          "reads": 12435,
+          "ovf": 6518,
+          "unf": 24780,
+          "bp_cycles": 21512,
+          "overlap": 3356,
+          "inv_start": 0,
+          "inv_end": 253
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 7500,
+          "w_req": 7001,
+          "r_req": 618,
+          "writes": 874,
+          "reads": 618
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 7500,
+          "w_req": 902,
+          "r_req": 25482,
+          "writes": 902,
+          "reads": 902
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 7500,
+          "w_req": 884,
+          "r_req": 12082,
+          "writes": 884,
+          "reads": 1140
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 7500,
+          "w_req": 6725,
+          "r_req": 7286,
+          "writes": 6725,
+          "reads": 6719
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 7500,
+          "w_req": 6734,
+          "r_req": 7285,
+          "writes": 6734,
+          "reads": 6726
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 7500,
+          "w_req": 4589,
+          "r_req": 11972,
+          "writes": 2110,
+          "reads": 1862
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 7500,
+          "w_req": 4574,
+          "r_req": 25111,
+          "writes": 4216,
+          "reads": 3966
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 7500,
+          "w_req": 7005,
+          "r_req": 848,
+          "writes": 845,
+          "reads": 848
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 2,
+          "inv_end": 2,
+          "latency_ps": 20726
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2401,
+          "reads": 2401,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 14916
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 0,
+          "ties_b": 0,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 52548,
+          "read_checks": 87581
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 37533,
+          "read_checks": 131376
+        }
+      ]
+    },
+    "alternate_thresholds": {
+      "result": "PASS",
+      "config": [
+        {
+          "seed": 991,
+          "stages": 2,
+          "profile": 0,
+          "phase": 2,
+          "groups": 6000,
+          "aw": 10000,
+          "ar": 6000,
+          "bw": 14000,
+          "br": 4000,
+          "aw_phase": 137,
+          "ar_phase": 863,
+          "bw_phase": 907,
+          "br_phase": 2823,
+          "AF": 200,
+          "AE": 24
+        }
+      ],
+      "mix": [
+        {
+          "ch": 0,
+          "groups": 6000,
+          "elapsed_ps": 60012000,
+          "w_req": 3822,
+          "r_req": 6386,
+          "writes": 2429,
+          "reads": 2175,
+          "ovf": 1393,
+          "unf": 1996,
+          "bp_cycles": 2215,
+          "overlap": 988,
+          "inv_start": 0,
+          "inv_end": 254
+        },
+        {
+          "ch": 1,
+          "groups": 6000,
+          "elapsed_ps": 84012000,
+          "w_req": 3814,
+          "r_req": 11704,
+          "writes": 2768,
+          "reads": 2512,
+          "ovf": 1046,
+          "unf": 4957,
+          "bp_cycles": 4235,
+          "overlap": 664,
+          "inv_start": 0,
+          "inv_end": 256
+        }
+      ],
+      "mode": [
+        {
+          "ch": 0,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1391,
+          "r_req": 117,
+          "writes": 372,
+          "reads": 116
+        },
+        {
+          "ch": 1,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 177,
+          "r_req": 5096,
+          "writes": 177,
+          "reads": 177
+        },
+        {
+          "ch": 0,
+          "mode": 1,
+          "groups": 1500,
+          "w_req": 175,
+          "r_req": 2417,
+          "writes": 174,
+          "reads": 430
+        },
+        {
+          "ch": 1,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1338,
+          "r_req": 1452,
+          "writes": 1338,
+          "reads": 1318
+        },
+        {
+          "ch": 0,
+          "mode": 2,
+          "groups": 1500,
+          "w_req": 1349,
+          "r_req": 1448,
+          "writes": 1349,
+          "reads": 1330
+        },
+        {
+          "ch": 0,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 907,
+          "r_req": 2404,
+          "writes": 534,
+          "reads": 299
+        },
+        {
+          "ch": 1,
+          "mode": 3,
+          "groups": 1500,
+          "w_req": 914,
+          "r_req": 5008,
+          "writes": 914,
+          "reads": 870
+        },
+        {
+          "ch": 1,
+          "mode": 0,
+          "groups": 1500,
+          "w_req": 1385,
+          "r_req": 148,
+          "writes": 339,
+          "reads": 147
+        }
+      ],
+      "throughput": [
+        {
+          "ch": 0,
+          "elapsed_ps": 24004800,
+          "writes": 2400,
+          "reads": 2400,
+          "inv_start": 2,
+          "inv_end": 2,
+          "latency_ps": 14726
+        },
+        {
+          "ch": 1,
+          "elapsed_ps": 33604800,
+          "writes": 2401,
+          "reads": 2401,
+          "inv_start": 1,
+          "inv_end": 1,
+          "latency_ps": 10916
+        }
+      ],
+      "phase": [
+        {
+          "ties_a": 0,
+          "ties_b": 0,
+          "near_a": 0,
+          "near_b": 0
+        }
+      ],
+      "cover": [
+        {
+          "ch": 0,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 18761,
+          "read_checks": 31273
+        },
+        {
+          "ch": 1,
+          "level": 11111,
+          "up": 1111,
+          "down": 1111,
+          "flags": 1111,
+          "thresholds": 1111,
+          "operations": 111111,
+          "write_modes": 1111,
+          "read_modes": 1111,
+          "wrap": 11,
+          "bp_lengths": 111,
+          "reset_checks": 2,
+          "w_release_checks": 2,
+          "r_release_checks": 2,
+          "write_checks": 13400,
+          "read_checks": 46910
+        }
+      ]
+    }
+  },
+  "negative_control": "EXPECTED_FAIL: SCOREBOARD_DATA + LAST_WORD_HOLD"
+}

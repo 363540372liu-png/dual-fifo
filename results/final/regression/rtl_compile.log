@@ -1,0 +1,1 @@
+$ iverilog -g2001 -Wall -s dual_async_fifo -t null rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v

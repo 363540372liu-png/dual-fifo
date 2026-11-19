@@ -1,0 +1,1 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/stress_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv

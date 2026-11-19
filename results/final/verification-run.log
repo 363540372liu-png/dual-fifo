@@ -1,0 +1,64 @@
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=16 -Ptb_diag.T=16 -o results/final/directed/w16_t16.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+vvp results/final/directed/w16_t16.vvp +wave=results/final/directed/w16_t16.vcd
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=4 -Ptb_diag.T=1 -o results/final/directed/w4_t1.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+vvp results/final/directed/w4_t1.vvp
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=4 -Ptb_diag.T=15 -o results/final/directed/w4_t15.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+vvp results/final/directed/w4_t15.vvp
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=4 -Ptb_diag.T=0 -o results/final/directed/w4_t0.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -Ptb_diag.W=4 -Ptb_diag.T=16 -o results/final/directed/w4_t16.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -o results/final/directed/negative.vvp rtl/async_fifo.v rtl/dual_async_fifo.v results/final/directed/early_mutant.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv
+vvp results/final/directed/negative.vvp
+iverilog -g2001 -Wall -s dual_async_fifo -t null rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/nominal_coincident.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/nominal_coincident.vvp +seed=17 +phase=0 +groups=6000 +profile=0 +wave=results/final/regression/nominal_coincident.vcd
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/nominal_near.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/nominal_near.vvp +seed=101 +phase=1 +groups=6000 +profile=0
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/nominal_offset.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/nominal_offset.vvp +seed=2027 +phase=2 +groups=6000 +profile=0
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/nominal_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/nominal_s3.vvp +seed=17 +phase=0 +groups=6000 +profile=0
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/extreme_s2.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/extreme_s2.vvp +seed=501 +phase=0 +groups=6000 +profile=1
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/extreme_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/extreme_s3.vvp +seed=501 +phase=0 +groups=6000 +profile=1
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/regression/stress_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/stress_s3.vvp +seed=737 +phase=2 +groups=30000 +profile=0
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=200 -Ptb_dual_fifo.AE=24 -o results/final/regression/alternate_thresholds.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/alternate_thresholds.vvp +seed=991 +phase=2 +groups=6000 +profile=0
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -o results/final/regression/negative_compare.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v results/final/regression/negative_checker.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/negative_compare.vvp +seed=17
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -o results/final/regression/negative_hold.vvp results/final/regression/negative_hold.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/regression/negative_hold.vvp +seed=17
+ACCEPTANCE PASS cases=8 negative=EXPECTED_FAIL: SCOREBOARD_DATA + LAST_WORD_HOLD
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=16 -Ptb_diag.T=16 -o results/final/d11-lockstep/w16_t16.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+vvp results/final/d11-lockstep/w16_t16.vvp +wave=results/final/d11-lockstep/w16_t16.vcd
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=1 -o results/final/d11-lockstep/w4_t1.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+vvp results/final/d11-lockstep/w4_t1.vvp
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=15 -o results/final/d11-lockstep/w4_t15.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+vvp results/final/d11-lockstep/w4_t15.vvp
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=0 -o results/final/d11-lockstep/w4_t0.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=16 -o results/final/d11-lockstep/w4_t16.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -o results/final/d11-lockstep/negative.vvp rtl/async_fifo.v rtl/dual_async_fifo.v results/final/d11-lockstep/early_mutant.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+vvp results/final/d11-lockstep/negative.vvp
+iverilog -g2001 -Wall -s dual_async_fifo -t null rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/nominal_coincident.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/nominal_coincident.vvp +seed=17 +phase=0 +groups=6000 +profile=0 +diag_bursts +wave=results/final/random-lockstep/nominal_coincident.vcd
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/nominal_near.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/nominal_near.vvp +seed=101 +phase=1 +groups=6000 +profile=0 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/nominal_offset.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/nominal_offset.vvp +seed=2027 +phase=2 +groups=6000 +profile=0 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/nominal_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/nominal_s3.vvp +seed=17 +phase=0 +groups=6000 +profile=0 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/extreme_s2.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/extreme_s2.vvp +seed=501 +phase=0 +groups=6000 +profile=1 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/extreme_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/extreme_s3.vvp +seed=501 +phase=0 +groups=6000 +profile=1 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=3 -Ptb_dual_fifo.AF=224 -Ptb_dual_fifo.AE=32 -o results/final/random-lockstep/stress_s3.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/stress_s3.vvp +seed=737 +phase=2 +groups=30000 +profile=0 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -Ptb_dual_fifo.STAGES=2 -Ptb_dual_fifo.AF=200 -Ptb_dual_fifo.AE=24 -o results/final/random-lockstep/alternate_thresholds.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/alternate_thresholds.vvp +seed=991 +phase=2 +groups=6000 +profile=0 +diag_bursts
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -o results/final/random-lockstep/negative_compare.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v results/final/random-lockstep/negative_checker.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/negative_compare.vvp +seed=17
+iverilog -g2012 -Wall -Wno-timescale -s tb_dual_fifo tb/diag_check.sv -DCOMPARE_BASE results/final/random-lockstep/base_modules.sv tb/base_compare.sv -o results/final/random-lockstep/negative_hold.vvp results/final/random-lockstep/negative_hold.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/fifo_check.sv tb/tb_dual_fifo.sv
+vvp results/final/random-lockstep/negative_hold.vvp +seed=17
+ACCEPTANCE PASS cases=8 negative=EXPECTED_FAIL: SCOREBOARD_DATA + LAST_WORD_HOLD

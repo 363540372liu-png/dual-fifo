@@ -1,0 +1,7 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=16 -o results/final/d11-lockstep/w4_t16.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+rtl/fifo_bp_diag.v:14: error: Unknown module type: INVALID_STALL_WIDTH_OR_THRESHOLD
+rtl/fifo_bp_diag.v:14: error: Unknown module type: INVALID_STALL_WIDTH_OR_THRESHOLD
+2 error(s) during elaboration.
+*** These modules were missing:
+        INVALID_STALL_WIDTH_OR_THRESHOLD referenced 2 times.
+***

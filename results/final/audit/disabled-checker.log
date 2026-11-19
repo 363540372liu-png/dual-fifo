@@ -1,0 +1,3 @@
+tb/diag_check.sv: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+exit_code=1

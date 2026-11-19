@@ -1,0 +1,99 @@
+{
+  "git_commit": "d303ba6d12d0ffe0cf3df529b4f6825a482412f6",
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "rtl_sha256": {
+    "rtl/async_fifo.v": "c5ff45b91c6b360a07e129b0849cbbe33b980467a0e911939fe30ea497287b44",
+    "rtl/dual_async_fifo.v": "a875afd23497a76eb3b320d3fde4671ddfc3179cc74bed6e59f738b788a5a6ad",
+    "rtl/fifo_bp_diag.v": "11a93b120c9f2b525c5171fa0095d31869e051b6a0b003f0e755dceafd808996",
+    "rtl/fifo_cdc.v": "386dc075caf48222258070862d0f6905ec2d9b6dccd2b1668e80213ad4043850",
+    "rtl/fifo_ram.v": "78151125b87da0a23f75c5b85f81b1bf5eb8392d6130b229dadf067e8f0c70c5"
+  },
+  "sta_status": "COMPLETE (inspect reported slack)",
+  "configurations": {
+    "s2": {
+      "memory_instances": [
+        {
+          "name": "channel[0].fifo.ram.mem",
+          "width": 32,
+          "depth": 256
+        },
+        {
+          "name": "channel[1].fifo.ram.mem",
+          "width": 32,
+          "depth": 256
+        }
+      ],
+      "memory_bits": 16384,
+      "control_ff_bits": 762,
+      "rtl_cell_types": {
+        "$add": 18,
+        "$adff": 36,
+        "$adffe": 22,
+        "$eq": 6,
+        "$ge": 2,
+        "$gt": 2,
+        "$le": 2,
+        "$logic_and": 18,
+        "$logic_not": 8,
+        "$mem_v2": 2,
+        "$mux": 12,
+        "$not": 4,
+        "$reduce_and": 8,
+        "$sub": 8,
+        "$xor": 36
+      },
+      "combinational_word_cells": 124,
+      "reset_tree_buffers": 48,
+      "mapped_cell_count": 62924,
+      "mapped_ff": 17142,
+      "mapped_comb": 45782,
+      "mapped_liberty_area": 145011.23
+    },
+    "s3": {
+      "memory_instances": [
+        {
+          "name": "channel[0].fifo.ram.mem",
+          "width": 32,
+          "depth": 256
+        },
+        {
+          "name": "channel[1].fifo.ram.mem",
+          "width": 32,
+          "depth": 256
+        }
+      ],
+      "memory_bits": 16384,
+      "control_ff_bits": 798,
+      "rtl_cell_types": {
+        "$add": 18,
+        "$adff": 40,
+        "$adffe": 22,
+        "$eq": 6,
+        "$ge": 2,
+        "$gt": 2,
+        "$le": 2,
+        "$logic_and": 18,
+        "$logic_not": 8,
+        "$mem_v2": 2,
+        "$mux": 12,
+        "$not": 4,
+        "$reduce_and": 8,
+        "$sub": 8,
+        "$xor": 36
+      },
+      "combinational_word_cells": 124,
+      "reset_tree_buffers": 50,
+      "mapped_cell_count": 62972,
+      "mapped_ff": 17178,
+      "mapped_comb": 45794,
+      "mapped_liberty_area": 145214.188
+    }
+  },
+  "liberty": {
+    "file": "NangateOpenCellLibrary_typical.lib",
+    "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1"
+  },
+  "abc_constraints": "/tmp/fifo-final.KcSBoU/constraints/nangate.abc",
+  "opensta": "2.0.17",
+  "output_load_lib_units": 5.0
+}

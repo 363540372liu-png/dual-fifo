@@ -1,0 +1,6 @@
+$ vvp results/final/directed/w4_t15.vvp
+VECTOR ch=0 len=15 max=15 seen=1 events=1 cycles=20 first_reads=2 first_level=6
+VECTOR ch=0 len=15 max=15 seen=1 events=1 cycles=15 first_reads=0 first_level=5
+D9 PASS width=4 threshold=15
+DIAG_PASS checks_A=67 checks_B=100
+tb/tb_diag.sv:153: $finish called at 471002 (1ps)

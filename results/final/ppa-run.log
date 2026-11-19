@@ -1,0 +1,18 @@
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s2_generic.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s2_mapped.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s2_reset_buffers.ys
+/tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s3_generic.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s3_mapped.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-base/s3_reset_buffers.ys
+/tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+Reports: /tmp/fifo-ppa.yupz9i/log-base/summary.json
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s2_generic.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s2_mapped.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s2_reset_buffers.ys
+/tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s3_generic.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s3_mapped.ys
+yosys -Q -s /tmp/fifo-ppa.yupz9i/log-innovation/s3_reset_buffers.ys
+/tmp/fifo-eda.YBe4ow/sta-dist/usr/bin/sta -exit -no_init scripts/timing.tcl
+Reports: /tmp/fifo-ppa.yupz9i/log-innovation/summary.json

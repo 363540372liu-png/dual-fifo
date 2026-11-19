@@ -1,0 +1,5 @@
+read_json "/tmp/fifo-ppa.yupz9i/net-innovation/s3_mapped.json"
+hierarchy -check -top dual_async_fifo
+check -assert
+stat -liberty "/tmp/fifo-ppa.yupz9i/NangateOpenCellLibrary_typical.lib"
+write_verilog -noattr -noexpr -simple-lhs "/tmp/fifo-ppa.yupz9i/net-innovation/s3_mapped.v"

@@ -1,0 +1,7 @@
+hashes and revision match results/final/d11-lockstep/summary.json
+hashes and revision match results/final/directed/summary.json
+hashes and revision match results/final/random-lockstep/summary.json
+hashes and revision match results/final/regression/summary.json
+hashes and revision match results/final/ppa/base/summary.json
+hashes and revision match results/final/ppa/innovation/summary.json
+RTL matches fifo-diag-v2.0; all compressed VCD files passed gzip integrity test

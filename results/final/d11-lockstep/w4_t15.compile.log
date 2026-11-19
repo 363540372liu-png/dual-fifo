@@ -1,0 +1,3 @@
+$ iverilog -g2012 -Wall -Wno-timescale -s tb_diag -DCOMPARE_BASE -Ptb_diag.W=4 -Ptb_diag.T=15 -o results/final/d11-lockstep/w4_t15.vvp rtl/async_fifo.v rtl/dual_async_fifo.v rtl/fifo_bp_diag.v rtl/fifo_cdc.v rtl/fifo_ram.v tb/tb_diag.sv tb/diag_check.sv results/final/d11-lockstep/base_modules.sv tb/base_compare.sv
+tb/tb_diag.sv:96: warning: Part select [57:42] is selecting after the vector recd[49:0].
+tb/tb_diag.sv:96:        : Replacing the out of bound bits with 'bx.

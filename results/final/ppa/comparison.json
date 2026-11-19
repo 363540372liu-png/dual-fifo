@@ -1,0 +1,58 @@
+{
+  "base": {
+    "s2": {
+      "mapped_ff": 16994,
+      "mapped_comb": 45394,
+      "mapped_liberty_area": 143718.47,
+      "control_ff_bits": 614,
+      "reset_tree_buffers": 40,
+      "setup_slack_ns": 0.9581,
+      "hold_slack_ns": 0.061,
+      "power_mW": [
+        22.42543,
+        22.85558
+      ]
+    },
+    "s3": {
+      "mapped_ff": 17030,
+      "mapped_comb": 45404,
+      "mapped_liberty_area": 143918.768,
+      "control_ff_bits": 650,
+      "reset_tree_buffers": 40,
+      "setup_slack_ns": 0.9205,
+      "hold_slack_ns": 0.061,
+      "power_mW": [
+        22.48281,
+        22.912519999999997
+      ]
+    }
+  },
+  "innovation": {
+    "s2": {
+      "mapped_ff": 17142,
+      "mapped_comb": 45782,
+      "mapped_liberty_area": 145011.23,
+      "control_ff_bits": 762,
+      "reset_tree_buffers": 48,
+      "setup_slack_ns": 0.9101,
+      "hold_slack_ns": 0.061,
+      "power_mW": [
+        23.10198,
+        23.53736
+      ]
+    },
+    "s3": {
+      "mapped_ff": 17178,
+      "mapped_comb": 45794,
+      "mapped_liberty_area": 145214.188,
+      "control_ff_bits": 798,
+      "reset_tree_buffers": 50,
+      "setup_slack_ns": 0.9032,
+      "hold_slack_ns": 0.061,
+      "power_mW": [
+        23.16563,
+        23.599970000000003
+      ]
+    }
+  }
+}

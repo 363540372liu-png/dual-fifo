@@ -44,7 +44,7 @@ for width, threshold in [(16,16),(4,1),(4,15),(4,0),(4,16)]:
     if width==16:
         cmd.append(f"+wave={wave}")
     output=run(cmd,out/(name+".log"))
-    labels = [f"D{i} PASS" for i in range(1,9)] if width==16 else ["D9 PASS"]
+    labels = [f"D{i} PASS" for i in (*range(1,9),11)] if width==16 else ["D9 PASS"]
     if not all(label in output for label in labels+["DIAG_PASS"]) or "FAIL" in output:
         raise SystemExit(f"Incomplete directed test {name}")
     summary["cases"][name]=labels

@@ -30,6 +30,23 @@ if {[catch {
                 -path_delay max -group_count 9 -digits 4
         }
     }
+    if {[info exists diag]} {
+        foreach ch {0 1} {
+            foreach {src dst} {
+                stall_len stall_len
+                stall_len stall_max
+                stall_len timeout_seen
+                reads first_timeout_rd_count
+                synced_wgray first_timeout_occupancy
+                rbin first_timeout_occupancy
+                stall_len first_timeout_rd_count
+                stall_len first_timeout_occupancy
+            } {
+                puts "=== DIAG r$ch $src -> $dst ==="
+                report_checks -from [fifo_cells $diag($ch,$src)] -to [fifo_cells $diag($ch,$dst)] -path_delay max -digits 4
+            }
+        }
+    }
     puts "=== TOP SETUP ==="
     report_checks -path_delay max -group_count 3 -sort_by_slack -digits 4
     puts "=== TOP HOLD ==="

@@ -120,6 +120,21 @@ proc fifo_cells {names} {
                 f"set_max_delay -ignore_clock_latency -from [fifo_cells $gray_tx({index})] "
                 f"-to [fifo_cells $gray_rx({index})] {budget}",
             ])
+        for side in ("r", "w"):
+            net = prefix + side + "_reset.release_pipe"
+            first, second = [output_drivers[b] for b in design["netnames"][net]["bits"]]
+            pins = design["cells"][first]["connections"]
+            if (pins["D"] != ["1"] or pins["CK"] != [design["ports"][side+"clk"]["bits"][ch]]
+                    or design["cells"][second]["connections"]["D"] != pins["Q"]):
+                raise SystemExit("Reset synchronizer connectivity mismatch: " + net)
+            commands.append(f'puts "RESET_ENDPOINT clk={side}{ch} source=1 pin={first}/D net={net} next={second}/D"')
+        if "diag_status" in design["ports"]:
+            diag = f"channel[{ch}].diagnostic."
+            for name, width in (("stall_len",16), ("stall_max",16), ("timeout_seen",1),
+                                ("first_timeout_rd_count",32), ("first_timeout_occupancy",9)):
+                commands.append(f"set diag({ch},{name}) {flop_cells(diag+name,width)}")
+            for name,width in (("reads",32), ("synced_wgray",9), ("rbin",9)):
+                commands.append(f"set diag({ch},{name}) {flop_cells(prefix+name,width)}")
         data_first_visible = 2 * rp - 0.4  # conservative across both stage counts
         commands.extend([
             f"set last_read({ch}) {flop_cells(prefix + 'last_read', 32)}",

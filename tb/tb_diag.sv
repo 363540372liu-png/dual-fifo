@@ -73,6 +73,32 @@ module tb_diag #(parameter W=16,T=16);
         $display("VECTOR ch=%0d len=%0d max=%0d seen=%0d events=%0d cycles=%0d first_reads=%0d first_level=%0d",
                  ch,len,peak,seen,events,cycles,recd[40:9],recd[8:0]);
     endtask
+    task automatic distribution(input int ch, input bit long_tail);
+        integer n;
+        reg [BITS-1:0] recd;
+        reg [139:0] stat;
+        for(integer segment=0;segment<4;segment++) begin
+            n = long_tail ? (segment==3 ? 26 : 2) : 8;
+            read_beats(ch,n,0);
+            if (segment<3) read_beats(ch,1,1);
+        end
+        vector_check(ch,n,long_tail ? 26 : 8,long_tail,4,32);
+        recd = diag_status[ch*BITS+:BITS];
+        stat = read_status[ch*140+:140];
+        if (recd[40:0] !== (long_tail ? {32'd3,9'd61} : 41'd0))
+            $fatal(1,"FAIL D11 first record");
+`ifdef COMPARE_BASE
+        if(mirror.reference[ch*140+12+:64] !== stat[75:12]) $fatal(1,"FAIL D11 base totals");
+        $display("D11_BASE ch=%0d tail=%0d events=%0d cycles=%0d",ch,long_tail,
+                 mirror.reference[ch*140+44+:32],mirror.reference[ch*140+12+:32]);
+`endif
+        $display("D11_DUT ch=%0d tail=%0d events=%0d cycles=%0d max=%0d seen=%0d first_reads=%0d first_level=%0d",
+                 ch,long_tail,stat[75:44],stat[43:12],recd[57:42],recd[41],recd[40:9],recd[8:0]);
+        read_beats(ch,61,1);
+        if(!r_empty[ch] || read_status[ch*140+108+:32]!==32'd64) $fatal(1,"FAIL D11 drain");
+        idle(ch);
+    endtask
+
     string wave;
     initial begin
         if($value$plusargs("wave=%s",wave)) begin $dumpfile(wave); $dumpvars(0,tb_diag); end
@@ -115,6 +141,13 @@ module tb_diag #(parameter W=16,T=16);
                  begin read_beats(1,2,1); read_beats(1,40,0); idle(1); end join
             vector_check(0,0,32,1,2,35); vector_check(1,0,40,1,2,44);
             $display("D8 PASS");
+            for(integer swap=0;swap<2;swap++) begin
+                reset_all();
+                fork write_n(0,64); write_n(1,64); join
+                wait(read_status[11:3]==64 && read_status[151:143]==64);
+                fork distribution(0,swap!=0); distribution(1,swap==0); join
+            end
+            $display("D11 PASS");
         end
         $display("DIAG_PASS checks_A=%0d checks_B=%0d",lane[0].check.edges,lane[1].check.edges);
         $finish;

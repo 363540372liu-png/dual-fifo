@@ -35,6 +35,16 @@ module tb_dual_fifo #(
 `endif
     genvar ch;
     generate for (ch = 0; ch < 2; ch++) begin : test_ch
+`ifdef COMPARE_BASE
+        always @(posedge wclk[ch]) if (w_active[ch] &&
+            {dut.channel[ch].fifo.wbin,dut.channel[ch].fifo.wgray} !==
+            {mirror.original.channel[ch].fifo.wbin,mirror.original.channel[ch].fifo.wgray})
+            $fatal(1,"FAIL write pointer lockstep");
+        always @(posedge rclk[ch]) if (r_active[ch] &&
+            {dut.channel[ch].fifo.rbin,dut.channel[ch].fifo.rgray} !==
+            {mirror.original.channel[ch].fifo.rbin,mirror.original.channel[ch].fifo.rgray})
+            $fatal(1,"FAIL read pointer lockstep");
+`endif
         diag_check #(16,16,ch) diagnostic_check(rclk[ch],r_active[ch],r_req[ch],r_ready[ch],
             r_empty[ch],read_status[ch*140+:140],diag_status[ch*74+:74]);
         time last_w, last_r;
